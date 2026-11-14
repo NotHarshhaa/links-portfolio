@@ -312,6 +312,20 @@
   );
 }
 
+@keyframes border-beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-beam-spin {
+  animation: border-beam-spin var(--beam-duration, 4s) linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -326,7 +340,8 @@
   }
 
   .marquee-track,
-  .animate-scanline {
+  .animate-scanline,
+  .animate-border-beam-spin {
     animation: none !important;
   }
 
