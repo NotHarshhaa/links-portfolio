@@ -297,7 +297,7 @@ export const ContributionGraphBlock = ({
 
   return (
     <rect
-      className={cn(THEME, className)}
+      className={cn(THEME, 'contribution-day-block', className)}
       data-count={activity.count}
       data-date={activity.date}
       data-level={level}

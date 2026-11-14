@@ -65,6 +65,7 @@ export default function HomePage() {
   const [sortMode, setSortMode] = useState<SortMode>('default')
   const [viewMode, setViewMode] = useState<ViewMode>('list')
   const [globalCounts, setGlobalCounts] = useState<Record<string, number>>({})
+  const [githubFollowers, setGithubFollowers] = useState<number | null>(null)
   const { trackClick, recentVisits, visits } = useLinkTracker()
   const { favorites, toggleFavorite, isFavorite } = useFavorites()
 
@@ -81,6 +82,25 @@ export default function HomePage() {
         )
       })
       .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
+
+  useEffect(() => {
+    let active = true
+    fetch('/api/github-profile')
+      .then((res) => {
+        if (!res.ok) throw new Error('Could not load GitHub profile')
+        return res.json() as Promise<{ followers?: unknown }>
+      })
+      .then((profile) => {
+        if (active && typeof profile.followers === 'number') {
+          setGithubFollowers(profile.followers)
+        }
+      })
+      .catch(() => {})
+
     return () => {
       active = false
     }
@@ -267,7 +287,7 @@ export default function HomePage() {
                   <QuickActions />
 
                   {/* Impact Stats Grid */}
-                  <div className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 xl:grid-cols-5">
                     {IMPACT_STATS.map((stat) => (
                       <div
                         key={stat.label}
@@ -281,6 +301,14 @@ export default function HomePage() {
                         </p>
                       </div>
                     ))}
+                    <div className="group col-span-2 bg-background px-3 py-3 transition-colors hover:bg-muted/20 sm:col-span-1">
+                      <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
+                        {githubFollowers?.toLocaleString('en') ?? '—'}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[9px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
+                        GitHub followers
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -541,7 +569,7 @@ export default function HomePage() {
           <>
             <ConnectSection />
             <FocusSection />
-            <GitHubActivity />
+            <GitHubActivity followers={githubFollowers} />
             <AboutSection />
             <LearningHub />
           </>

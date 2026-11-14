@@ -13,12 +13,14 @@ import {
 } from '@/components/ui/contribution-graph'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
 import { Reveal } from '@/components/ui/reveal'
+import { cn } from '@/lib/utils'
 import {
   ArrowUpRight,
   CalendarDays,
   Flame,
   GitCommitHorizontal,
   MoveHorizontal,
+  UsersRound,
 } from 'lucide-react'
 
 const GITHUB_USERNAME = 'NotHarshhaa'
@@ -61,15 +63,22 @@ function StatCell({
   icon: Icon,
   label,
   value,
-  hint
+  hint,
+  wide = false,
 }: {
   icon: typeof Flame
   label: string
   value: string | number
   hint?: string
+  wide?: boolean
 }) {
   return (
-    <div className="group flex flex-col justify-between gap-3 bg-background p-3.5 transition-colors hover:bg-muted/20">
+    <div
+      className={cn(
+        'group flex flex-col justify-between gap-3 bg-background p-3.5 transition-colors hover:bg-muted/20',
+        wide && 'col-span-2'
+      )}
+    >
       <div className="flex items-center justify-between">
         <span className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
           {label}
@@ -90,7 +99,11 @@ function StatCell({
   )
 }
 
-export function GitHubActivity() {
+export function GitHubActivity({
+  followers,
+}: {
+  followers: number | null
+}) {
   const [activities, setActivities] = useState<Activity[] | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -174,6 +187,13 @@ export function GitHubActivity() {
                       ? format(new Date(stats.bestDay.date), 'dd MMM')
                       : '—'
                   }
+                />
+                <StatCell
+                  icon={UsersRound}
+                  label="Followers"
+                  value={followers?.toLocaleString('en') ?? '—'}
+                  hint="GitHub profile"
+                  wide
                 />
               </div>
 
