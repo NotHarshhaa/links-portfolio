@@ -205,9 +205,9 @@ export default function HomePage() {
             </FrameHeader>
 
             <FrameBody className="p-0">
-              <div className="grid lg:grid-cols-[1.4fr_0.6fr]">
+              <div className="grid min-w-0 lg:grid-cols-[1.4fr_0.6fr]">
                 {/* Hero Main Content */}
-                <div className="p-5 sm:p-7 lg:p-8 space-y-6">
+                <div className="min-w-0 space-y-6 p-5 sm:p-7 lg:p-8">
                   <div>
                     <div className="mb-3 flex flex-wrap items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-emerald-700 uppercase dark:text-emerald-400">
@@ -228,12 +228,12 @@ export default function HomePage() {
                       </span>
                     </div>
 
-                    <h1 className="font-heading flex items-center gap-2 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
+                    <h1 className="font-heading flex flex-wrap items-center gap-x-2 gap-y-1 text-3xl font-semibold tracking-tight text-balance sm:text-4xl md:text-5xl">
                       <BracketTitle>{data.name}</BracketTitle>
                       <VerifiedBadge className="size-5 shrink-0 sm:size-6" />
                     </h1>
 
-                    <div className="mt-2.5 flex items-baseline gap-2">
+                    <div className="mt-2.5 flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
                       <span className="font-mono text-sm text-muted-foreground/40">/</span>
                       <div className="font-heading text-xl font-medium tracking-tight text-muted-foreground sm:text-2xl">
                         <FlipWords words={roles} />
@@ -276,7 +276,7 @@ export default function HomePage() {
                         <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                           {stat.value}
                         </p>
-                        <p className="mt-0.5 font-mono text-[8px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
+                        <p className="mt-0.5 font-mono text-[9px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
                           {stat.label}
                         </p>
                       </div>
@@ -323,10 +323,10 @@ export default function HomePage() {
 
               {/* Search, Filter, Sort & View Toolbar */}
               <div className="space-y-4 border-t border-border p-5 sm:p-7">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <SearchBar onSearch={setSearchQuery} />
-                  <div className="flex items-center gap-2">
-                    <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2 sm:justify-end">
+                    <p className="basis-full font-mono text-[10px] text-muted-foreground tabular-nums sm:basis-auto sm:text-[11px]">
                       {totalVisible} links · {favorites.length} saved
                     </p>
                     {/* Quick export links button */}

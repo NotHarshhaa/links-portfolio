@@ -13,7 +13,13 @@ import {
 } from '@/components/ui/contribution-graph'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
 import { Reveal } from '@/components/ui/reveal'
-import { ArrowUpRight, Flame, CalendarDays, GitCommitHorizontal } from 'lucide-react'
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Flame,
+  GitCommitHorizontal,
+  MoveHorizontal,
+} from 'lucide-react'
 
 const GITHUB_USERNAME = 'NotHarshhaa'
 const GITHUB_PROFILE_URL = `https://github.com/${GITHUB_USERNAME}`
@@ -139,7 +145,7 @@ export function GitHubActivity() {
 
         {activities && activities.length > 0 && stats ? (
           <FrameBody className="p-0">
-            <div className="grid lg:grid-cols-[15rem_1fr]">
+            <div className="grid min-w-0 lg:grid-cols-[15rem_minmax(0,1fr)]">
               <div className="grid grid-cols-2 gap-px border-b border-border bg-border lg:border-r lg:border-b-0">
                 <StatCell
                   icon={GitCommitHorizontal}
@@ -171,9 +177,16 @@ export function GitHubActivity() {
                 />
               </div>
 
-              <div className="flex flex-col justify-center gap-4 p-4 sm:p-6">
+              <div className="flex min-w-0 flex-col justify-center gap-4 p-4 sm:p-6">
+                <div className="flex items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase sm:hidden">
+                  <span>Full-year activity</span>
+                  <span className="inline-flex items-center gap-1 text-signal">
+                    <MoveHorizontal aria-hidden className="size-3" />
+                    Swipe to explore
+                  </span>
+                </div>
                 <ContributionGraph
-                  className="mx-auto py-1"
+                  className="mx-auto w-full min-w-0 py-1"
                   data={activities}
                   blockSize={12}
                   blockMargin={3.5}

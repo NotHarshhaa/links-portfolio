@@ -332,7 +332,13 @@ export const ContributionGraphCalendar = ({
 
   return (
     <div
-      className={cn('max-w-full overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden', className)}
+      role="region"
+      aria-label={`${title}, horizontally scrollable`}
+      tabIndex={0}
+      className={cn(
+        'contribution-calendar-scroll min-w-0 max-w-full overflow-x-auto overflow-y-hidden',
+        className
+      )}
       {...props}
     >
       <svg
@@ -376,7 +382,7 @@ export const ContributionGraphCalendar = ({
 export type ContributionGraphFooterProps = HTMLAttributes<HTMLDivElement>;
 
 export const ContributionGraphFooter = ({ className, ...props }: ContributionGraphFooterProps) => (
-  <div className={cn('flex flex-wrap items-center justify-between gap-2 whitespace-nowrap text-xs', className)} {...props} />
+  <div className={cn('flex min-w-0 flex-wrap items-center justify-between gap-2 text-xs', className)} {...props} />
 );
 
 export type ContributionGraphTotalCountProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {

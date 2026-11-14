@@ -292,6 +292,26 @@
   border-bottom: 0;
 }
 
+.contribution-calendar-scroll {
+  overscroll-behavior-x: contain;
+  scrollbar-color: color-mix(in oklch, var(--foreground) 42%, transparent)
+    color-mix(in oklch, var(--foreground) 8%, transparent);
+  scrollbar-width: thin;
+}
+
+.contribution-calendar-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.contribution-calendar-scroll::-webkit-scrollbar-track {
+  background: color-mix(in oklch, var(--foreground) 8%, transparent);
+}
+
+.contribution-calendar-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid var(--background);
+  background: color-mix(in oklch, var(--foreground) 42%, transparent);
+}
+
 @media (min-width: 640px) {
   .learning-resource-grid > a {
     border-right: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
