@@ -24,6 +24,11 @@ export function IdentityCard({
   return (
     <div className="relative w-full border border-border bg-background">
       <BorderBeam />
+      <Corners />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-px left-4 z-10 h-px w-8 bg-signal/80"
+      />
       <div className="flex items-center justify-between border-b border-border px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
         <span>identity.card</span>
         <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">

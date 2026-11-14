@@ -44,7 +44,7 @@ export function LearningHub() {
           </span>
         </FrameHeader>
 
-        <div className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="learning-resource-grid grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {LEARNING_HUB.map((item, index) => {
             const Icon = icons[item.title] ?? BookOpen
             const featured = index === 0

@@ -55,7 +55,7 @@ const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(
       <HoverMark
         as="li"
         label="Open link"
-        className={cn(!isLast && 'border-b border-border', className)}
+        className={cn(!isLast && 'card-link-rule', className)}
       >
         <div className="flex items-start justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
           <Link

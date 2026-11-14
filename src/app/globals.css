@@ -258,6 +258,83 @@
   background-color: var(--background);
 }
 
+.card-link-rule {
+  position: relative;
+}
+
+.card-link-rule::after {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  left: 1rem;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--border) 85%, transparent) 8%,
+    color-mix(in oklch, var(--border) 85%, transparent) 92%,
+    color-mix(in oklch, var(--signal) 60%, var(--border)) 96%,
+    transparent
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.learning-resource-grid > a {
+  border-bottom: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  border-right: 0;
+}
+
+.learning-resource-grid > a:last-child {
+  border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .learning-resource-grid > a {
+    border-right: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  }
+
+  .learning-resource-grid > a:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .learning-resource-grid > a:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .learning-resource-grid > a:nth-child(2n) {
+    border-right: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  }
+
+  .learning-resource-grid > a:nth-child(3n) {
+    border-right: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  }
+
+  .learning-resource-grid > a:nth-child(4n) {
+    border-right: 0;
+  }
+
+  .learning-resource-grid > a:nth-last-child(-n + 4) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .learning-resource-grid > a:nth-child(2n) {
+    border-right: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  }
+
+  .learning-resource-grid > a:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .learning-resource-grid > a:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+}
+
 /* ── Motion & Pattern utilities ─────────────────────────────────────────── */
 
 @keyframes marquee-scroll {
