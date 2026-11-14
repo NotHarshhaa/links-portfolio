@@ -234,6 +234,26 @@
   @apply relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8 lg:px-10;
 }
 
+/* Expand the shared content shell on larger displays. */
+@media (min-width: 1536px) {
+  .site-shell {
+    max-width: 88rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .site-shell {
+    max-width: 96rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  .site-shell {
+    max-width: 102rem;
+    padding-inline: 3rem;
+  }
+}
+
 .site-header-surface {
   background-color: var(--background);
 }
