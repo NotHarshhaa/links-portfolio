@@ -96,9 +96,19 @@ export function Header() {
     )
   }
 
+  const handleShare = async () => {
+    try {
+      const result = await sharePage()
+      if (result === 'copied') toast.success('Page link copied')
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') return
+      toast.error('Could not share page')
+    }
+  }
+
   return (
-    <header className="site-header fixed top-0 right-0 left-0 z-50 pointer-events-none">
-      <div className="site-shell pt-3 sm:pt-4 pointer-events-auto">
+    <header className="site-header pointer-events-none fixed top-0 right-0 left-0 z-50 w-full max-w-full overflow-x-clip">
+      <div className="site-shell pointer-events-auto min-w-0 pt-3 sm:pt-4">
         <div
           className={cn(
             'relative flex h-12 items-center justify-between overflow-hidden border border-border px-4 transition-[background-color,box-shadow] duration-300 sm:h-14 sm:px-5',
@@ -111,7 +121,7 @@ export function Header() {
 
           <Link
             href="/"
-            className="relative z-10 text-sm font-semibold tracking-[0.18em] uppercase"
+            className="relative z-10 shrink-0 text-sm font-semibold tracking-[0.18em] uppercase"
             aria-label="Home"
             onClick={closeMobileMenu}
           >
@@ -144,7 +154,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="relative z-10 flex items-center gap-1 sm:gap-1.5">
+          <div className="relative z-10 flex shrink-0 items-center gap-1 sm:gap-1.5">
             <TelemetryBadge className="hidden sm:flex" />
 
             <Button
@@ -161,7 +171,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-9"
+              className="hidden size-8 sm:inline-flex sm:size-9"
               onClick={() => triggerModal('terminal')}
               aria-label="Open terminal"
               title="Open Terminal (`)"
@@ -172,7 +182,7 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-9"
+              className="hidden size-8 sm:inline-flex sm:size-9"
               onClick={() => triggerModal('qr')}
               aria-label="Show QR Pass"
               title="QR Pass (Q)"
@@ -183,16 +193,8 @@ export function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-8 sm:size-9"
-              onClick={async () => {
-                try {
-                  const result = await sharePage()
-                  if (result === 'copied') toast.success('Page link copied')
-                } catch (error) {
-                  if (error instanceof Error && error.name === 'AbortError') return
-                  toast.error('Could not share page')
-                }
-              }}
+              className="hidden size-8 sm:inline-flex sm:size-9"
+              onClick={handleShare}
               aria-label="Share this page"
               title="Share"
             >
@@ -232,7 +234,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative -mt-px overflow-hidden border border-t-0 border-border bg-background shadow-2xl backdrop-blur-md md:hidden"
+              className="relative -mt-px w-full min-w-0 max-w-full overflow-x-clip overflow-y-hidden border border-t-0 border-border bg-background shadow-2xl backdrop-blur-md md:hidden"
               aria-label="Mobile Navigation"
             >
               <Corners />
@@ -335,6 +337,18 @@ export function Header() {
                       Status
                     </Button>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      closeMobileMenu()
+                      void handleShare()
+                    }}
+                    className="flex w-full items-center gap-2 border border-border bg-background px-3 py-2 text-left font-mono text-xs text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground active:bg-muted/60"
+                  >
+                    <Share2 className="size-3.5" />
+                    Share this page
+                  </button>
 
                   <div className="grid grid-cols-4 border border-border bg-background mt-1">
                     {data.contacts.slice(0, 4).map(({ title, url, icon: Icon }) => (

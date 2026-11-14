@@ -45,7 +45,7 @@ export default function RootLayout({
             'Platform Engineer, AI Infrastructure, DevOps, Cloud, Kubernetes, MLOps, Hyderabad'
         }}
       />
-      <body className="flex min-h-screen flex-col font-sans antialiased">
+      <body className="flex min-h-screen min-w-0 flex-col font-sans antialiased">
         <ErrorBoundary>
           <ThemeProvider
             attribute="class"
@@ -55,7 +55,7 @@ export default function RootLayout({
           >
             <TooltipProvider>
               <Header />
-              <main id="main-content" className="flex-grow" tabIndex={-1}>
+              <main id="main-content" className="min-w-0 flex-grow" tabIndex={-1}>
                 {children}
               </main>
               <Footer />
