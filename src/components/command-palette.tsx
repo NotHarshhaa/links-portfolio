@@ -1,13 +1,13 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Search, Terminal, QrCode, Activity, FileDown, Download, Copy, Contact } from 'lucide-react'
+import { ArrowUpRight, Search, Terminal, QrCode, Activity, FileDown, Download, Copy, Contact, X } from 'lucide-react'
 import { data } from '@/constants'
 import { getAllLinks, getCategoryLabel, downloadVCard } from '@/lib/links'
 import { exportLinksMarkdown, exportLinksJSON, copyAllLinks } from '@/lib/export-links'
 import { cn } from '@/lib/utils'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
-import { triggerModal } from '@/hooks/use-modals'
+import { isAnyModalOpen, triggerModal, useActiveModal } from '@/hooks/use-modals'
 
 interface PaletteItem {
   id: string
@@ -20,7 +20,8 @@ interface PaletteItem {
 }
 
 export function CommandPalette() {
-  const [open, setOpen] = useState(false)
+  const { activeModal, closeModal } = useActiveModal()
+  const open = activeModal === 'palette'
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -83,7 +84,7 @@ export function CommandPalette() {
         categoryLabel: 'Export',
         icon: Copy,
         action: () => {
-          copyAllLinks()
+          void copyAllLinks()
         }
       }
     ],
@@ -122,24 +123,34 @@ export function CommandPalette() {
 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault()
-        setOpen((value) => !value)
+        if (open) closeModal()
+        else triggerModal('palette')
         return
       }
 
-      if (e.key === 'Escape') {
-        setOpen(false)
+      if (e.key === 'Escape' && open) {
+        closeModal()
         return
       }
 
-      if (!open && !typing && e.key === '/') {
+      if (
+        !open &&
+        !isAnyModalOpen() &&
+        !typing &&
+        e.key === '/' &&
+        !e.shiftKey &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey
+      ) {
         e.preventDefault()
-        setOpen(true)
+        triggerModal('palette')
       }
     }
 
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [open])
+  }, [open, closeModal])
 
   useEffect(() => {
     if (!open) {
@@ -147,7 +158,7 @@ export function CommandPalette() {
       setActive(0)
       return
     }
-    const id = window.setTimeout(() => inputRef.current?.focus(), 20)
+    const id = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 20)
     return () => window.clearTimeout(id)
   }, [open])
 
@@ -155,19 +166,16 @@ export function CommandPalette() {
     setActive(0)
   }, [query])
 
-  useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
-
   const handleSelect = (item: PaletteItem) => {
-    setOpen(false)
+    closeModal()
     if (item.action) {
       item.action()
     } else if (item.url) {
-      window.open(item.url, '_blank', 'noopener,noreferrer')
+      if (item.url.startsWith('mailto:')) {
+        window.location.assign(item.url)
+      } else {
+        window.open(item.url, '_blank', 'noopener,noreferrer')
+      }
     }
   }
 
@@ -175,8 +183,8 @@ export function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-start justify-center bg-background/70 px-4 pt-[12vh] backdrop-blur-sm"
-      onClick={() => setOpen(false)}
+      className="fixed inset-0 z-[80] flex items-start justify-center bg-background/70 px-4 pt-[10vh] backdrop-blur-sm sm:pt-[12vh]"
+      onClick={closeModal}
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
@@ -186,9 +194,15 @@ export function CommandPalette() {
         onClick={(e) => e.stopPropagation()}
       >
         <FrameHeader label="Jump to link or tool">
-          <kbd className="border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            ESC
-          </kbd>
+          <button
+            type="button"
+            onClick={closeModal}
+            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="Close command palette"
+          >
+            <X className="size-3 sm:hidden" />
+            <span>ESC</span>
+          </button>
         </FrameHeader>
         <div className="relative border-b border-border">
           <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -215,7 +229,7 @@ export function CommandPalette() {
             aria-label="Filter links and tools"
           />
         </div>
-        <FrameBody className="max-h-[50vh] overflow-y-auto p-0 sm:p-0">
+        <FrameBody className="max-h-[55dvh] overflow-y-auto p-0 sm:p-0">
           {results.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted-foreground">
               No matches.

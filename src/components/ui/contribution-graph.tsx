@@ -164,7 +164,7 @@ const getMonthLabels = (
       const firstActivity = week.find((activity) => activity !== undefined);
 
       if (!firstActivity) {
-        throw new Error(`Unexpected error: Week ${weekIndex + 1} is empty: [${week}].`);
+        return labels;
       }
 
       const month = monthNames[getMonth(parseISO(firstActivity.date))];

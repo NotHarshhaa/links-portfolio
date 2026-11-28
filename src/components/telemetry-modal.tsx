@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AlertTriangle, CheckCircle2, RefreshCw, Server, ShieldCheck, Terminal, Wifi, X, XCircle } from 'lucide-react'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
 import { triggerModal, useActiveModal } from '@/hooks/use-modals'
@@ -27,19 +27,23 @@ export function TelemetryModal() {
 
   const [services, setServices] = useState<ServiceStatus[]>(initialServiceStatuses)
   const [isChecking, setIsChecking] = useState(false)
+  const requestIdRef = useRef(0)
 
   const operationalCount = services.filter((s) => s.status === 'operational').length
   const hasDegraded = services.some((s) => s.status === 'degraded')
   const hasDown = services.some((s) => s.status === 'down')
 
   const checkTelemetry = async (fresh = false) => {
+    const reqId = ++requestIdRef.current
     setIsChecking(true)
     const t0 = performance.now()
 
     try {
       const pingRes = await fetch('/api/ping', { cache: 'no-store' })
+      if (!pingRes.ok) throw new Error('Ping failed')
       const t1 = performance.now()
       const json = await pingRes.json()
+      if (reqId !== requestIdRef.current) return
       setEdgeData({
         region: json.region || 'Anycast Global Edge',
         timestamp: json.timestamp || Date.now(),
@@ -47,16 +51,21 @@ export function TelemetryModal() {
         localLatency: Math.round(t1 - t0)
       })
     } catch {
-      setEdgeData((prev) => ({ ...prev, localLatency: null }))
+      if (reqId === requestIdRef.current) {
+        setEdgeData((prev) => ({ ...prev, localLatency: null }))
+      }
     }
 
     try {
       const statusRes = await fetch(`/api/status${fresh ? '?fresh=1' : ''}`, {
         cache: 'no-store'
       })
+      if (!statusRes.ok) throw new Error('Status probe failed')
       const json = (await statusRes.json()) as { services?: ServiceStatus[] }
+      if (reqId !== requestIdRef.current) return
       setServices(json.services?.length ? json.services : initialServiceStatuses())
     } catch {
+      if (reqId !== requestIdRef.current) return
       // Our own API unreachable — leave previous results, mark unverified.
       setServices((prev) =>
         prev.map((svc) => ({
@@ -66,7 +75,9 @@ export function TelemetryModal() {
       )
     }
 
-    setIsChecking(false)
+    if (reqId === requestIdRef.current) {
+      setIsChecking(false)
+    }
   }
 
   useEffect(() => {

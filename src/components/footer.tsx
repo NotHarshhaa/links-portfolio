@@ -7,6 +7,7 @@ import { Clock } from '@/components/ui/clock'
 import { RotatingText } from '@/components/rotating-text'
 import { StripedBox } from '@/components/striped-box'
 import { triggerModal } from '@/hooks/use-modals'
+import { handleAnchorClick } from '@/lib/scroll-utils'
 
 const footerStatusLines = [
   'Open to new opportunities — let’s talk.',
@@ -140,6 +141,7 @@ export function Footer() {
                 <li key={link.url}>
                   <a
                     href={link.url}
+                    onClick={(e) => handleAnchorClick(e, link.url)}
                     className="group inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span className="font-mono text-[9px] text-muted-foreground/50 tabular-nums">

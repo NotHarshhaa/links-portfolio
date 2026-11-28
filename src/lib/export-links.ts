@@ -24,7 +24,7 @@ export function exportLinksMarkdown(): void {
   document.body.appendChild(a)
   a.click()
   document.body.removeChild(a)
-  URL.revokeObjectURL(url)
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   toast.success('Links exported as Markdown')
 }
 
@@ -51,13 +51,17 @@ export function exportLinksJSON(): void {
   document.body.appendChild(a)
   a.click()
   document.body.removeChild(a)
-  URL.revokeObjectURL(url)
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
   toast.success('Links exported as JSON')
 }
 
 export async function copyAllLinks(): Promise<void> {
   const links = getAllLinks()
   const text = links.map(l => `${l.title}: ${l.url}`).join('\n')
-  await navigator.clipboard.writeText(text)
-  toast.success('All links copied to clipboard')
+  try {
+    await navigator.clipboard.writeText(text)
+    toast.success('All links copied to clipboard')
+  } catch {
+    toast.error('Failed to copy links')
+  }
 }

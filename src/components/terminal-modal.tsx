@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { X, CornerDownLeft } from 'lucide-react'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
-import { triggerModal, useActiveModal } from '@/hooks/use-modals'
+import { isAnyModalOpen, triggerModal, useActiveModal } from '@/hooks/use-modals'
 import { data } from '@/constants'
 import { getAllLinks } from '@/lib/links'
 import { useTheme } from 'next-themes'
@@ -57,17 +57,24 @@ function MatrixRain() {
     if (!ctx) return
 
     const parent = canvas.parentElement
+    const fontSize = 14
+    let drops: number[] = []
+
     const resize = () => {
       canvas.width = parent?.clientWidth ?? canvas.offsetWidth
       canvas.height = parent?.clientHeight ?? canvas.offsetHeight
+      const columns = Math.max(1, Math.floor(canvas.width / fontSize))
+      const maxRows = Math.max(1, Math.floor(canvas.height / fontSize))
+      if (columns > drops.length) {
+        const extra = Array.from({ length: columns - drops.length }, () =>
+          Math.floor(Math.random() * maxRows)
+        )
+        drops = [...drops, ...extra]
+      } else if (columns < drops.length) {
+        drops = drops.slice(0, columns)
+      }
     }
     resize()
-
-    const fontSize = 14
-    const columns = Math.floor(canvas.width / fontSize)
-    const drops = Array.from({ length: columns }, () =>
-      Math.floor(Math.random() * (canvas.height / fontSize))
-    )
 
     const draw = () => {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.08)'
@@ -104,6 +111,19 @@ function MatrixRain() {
   )
 }
 
+const INITIAL_LINES: OutputLine[] = [
+  {
+    id: 'w-1',
+    type: 'system',
+    content: 'Harshhaa Cloud Edge Terminal v2.4 (x86_64-node-edge)'
+  },
+  {
+    id: 'w-2',
+    type: 'system',
+    content: 'Type "help" or click quick actions below. Tap [Close] or type "exit" to quit.'
+  }
+]
+
 export function TerminalModal() {
   const { activeModal, closeModal } = useActiveModal()
   const open = activeModal === 'terminal'
@@ -112,31 +132,15 @@ export function TerminalModal() {
   const [inputVal, setInputVal] = useState('')
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number>(-1)
-  const [lines, setLines] = useState<OutputLine[]>([])
+  const [lines, setLines] = useState<OutputLine[]>(INITIAL_LINES)
   const [matrixActive, setMatrixActive] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const outputContainerRef = useRef<HTMLDivElement>(null)
+  const lineIdRef = useRef(0)
+  const nextId = () => `term-${++lineIdRef.current}`
 
   const allLinks = useMemo(() => getAllLinks(), [])
-
-  // Initial welcome message
-  useEffect(() => {
-    if (lines.length === 0) {
-      setLines([
-        {
-          id: 'w-1',
-          type: 'system',
-          content: 'Harshhaa Cloud Edge Terminal v2.4 (x86_64-node-edge)'
-        },
-        {
-          id: 'w-2',
-          type: 'system',
-          content: 'Type "help" or click quick actions below. Tap [Close] or type "exit" to quit.'
-        }
-      ])
-    }
-  }, [lines.length])
 
   // Focus input on open without forcing mobile viewport to scroll down
   useEffect(() => {
@@ -168,9 +172,13 @@ export function TerminalModal() {
         target?.isContentEditable
 
       if (e.key === '`' && !isInput && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault()
-        if (open) closeModal()
-        else triggerModal('terminal')
+        if (open) {
+          e.preventDefault()
+          closeModal()
+        } else if (!isAnyModalOpen()) {
+          e.preventDefault()
+          triggerModal('terminal')
+        }
       } else if (e.ctrlKey && e.key === '`') {
         e.preventDefault()
         if (open) closeModal()
@@ -211,12 +219,12 @@ export function TerminalModal() {
     setHistoryIndex(-1)
 
     const inputLine: OutputLine = {
-      id: Math.random().toString(36),
+      id: nextId(),
       type: 'input',
       content: `harshhaa@edge:~$ ${cmd}`
     }
 
-    const parts = cmd.split(' ')
+    const parts = cmd.split(/\s+/)
     const action = parts[0] || ''
     const args = parts.slice(1)
     const lowerAction = action.toLowerCase()
@@ -367,11 +375,11 @@ export function TerminalModal() {
         break
 
       case 'open': {
-        const target = args[0]?.toLowerCase()
+        const target = args.join(' ').trim().toLowerCase()
         if (!target) {
           response = [
             {
-              id: Math.random().toString(36),
+              id: nextId(),
               type: 'error',
               content: 'Usage: open <name> (e.g. "open github", "open portfolio", "open blog")'
             }
@@ -397,10 +405,21 @@ export function TerminalModal() {
           )
 
         if (match) {
-          window.open(match.url, '_blank', 'noopener,noreferrer')
+          fetch('/api/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: match.url, title: match.title }),
+            keepalive: true
+          }).catch(() => {})
+
+          if (match.url.startsWith('mailto:')) {
+            window.location.assign(match.url)
+          } else {
+            window.open(match.url, '_blank', 'noopener,noreferrer')
+          }
           response = [
             {
-              id: Math.random().toString(36),
+              id: nextId(),
               type: 'success',
               content: `Opening ${match.title} (${match.url})...`
             }
@@ -416,7 +435,7 @@ export function TerminalModal() {
             .map((l) => `"open ${linkSlug(l.title)}"`)
           response = [
             {
-              id: Math.random().toString(36),
+              id: nextId(),
               type: 'error',
               content: suggestions.length
                 ? `Link not found for "${target}". Did you mean: ${suggestions.join(', ')}?`
@@ -451,25 +470,30 @@ export function TerminalModal() {
 
       case 'curl': {
         if (args[0]?.toLowerCase() === 'contact') {
+          const contactJson = JSON.stringify(
+            {
+              name: data.name,
+              email: data.email,
+              phone: data.phone,
+              location: data.location,
+              timezone: data.timezone,
+              website: data.siteUrl,
+              github: 'https://github.com/NotHarshhaa',
+              linkedin: 'https://www.linkedin.com/in/harshhaa-vardhan-reddy'
+            },
+            null,
+            2
+          )
           response = [
             {
-              id: Math.random().toString(36),
+              id: nextId(),
               type: 'output',
               content: (
                 <div className="space-y-1 font-mono text-xs">
                   <p className="font-semibold text-emerald-600 dark:text-emerald-400">HTTP/1.1 200 OK</p>
                   <p className="text-muted-foreground">Content-Type: application/json</p>
-                  <pre className="border border-border bg-muted/30 p-2 text-foreground">
-{`{
-  "name": "${data.name}",
-  "email": "${data.email}",
-  "phone": "${data.phone}",
-  "location": "${data.location}",
-  "timezone": "${data.timezone}",
-  "website": "${data.siteUrl}",
-  "github": "https://github.com/NotHarshhaa",
-  "linkedin": "https://linkedin.com/in/harshhaa-vardhan-reddy"
-}`}
+                  <pre className="overflow-x-auto border border-border bg-muted/30 p-2 text-foreground">
+                    {contactJson}
                   </pre>
                 </div>
               )
@@ -521,14 +545,15 @@ export function TerminalModal() {
       }
 
       case 'matrix': {
-        setMatrixActive((prev) => !prev)
+        const nextMatrix = !matrixActive
+        setMatrixActive(nextMatrix)
         response = [
           {
-            id: Math.random().toString(36),
+            id: nextId(),
             type: 'success',
-            content: matrixActive
-              ? 'Matrix mode deactivated.'
-              : 'Matrix mode active! (type "matrix" to toggle)'
+            content: nextMatrix
+              ? 'Matrix mode active! (type "matrix" to toggle)'
+              : 'Matrix mode deactivated.'
           }
         ]
         break
@@ -745,7 +770,7 @@ export function TerminalModal() {
       aria-label="Interactive Terminal"
     >
       <Frame
-        className="relative w-full max-w-2xl overflow-hidden shadow-2xl border-border bg-background text-foreground"
+        className="relative max-h-[88dvh] w-full max-w-2xl overflow-hidden border-border bg-background text-foreground shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <FrameHeader label="Terminal / CLI">
@@ -765,7 +790,7 @@ export function TerminalModal() {
           </div>
         </FrameHeader>
 
-        <FrameBody className="relative flex flex-col p-4 font-mono sm:p-5 h-[65vh] max-h-[550px] bg-background/95 text-foreground">
+        <FrameBody className="relative flex h-[min(65dvh,550px)] flex-col bg-background/95 p-4 font-mono text-foreground sm:p-5">
           {matrixActive && <MatrixRain />}
           {/* Terminal Output Area */}
           <div

@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef, useState } from 'react'
+import { forwardRef, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight, Check, Copy, Star } from 'lucide-react'
@@ -37,6 +37,16 @@ const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(
     ref
   ) => {
     const [isCopied, setIsCopied] = useState(false)
+    const copyTimerRef = useRef<number | null>(null)
+    const isMailto = url.startsWith('mailto:')
+
+    useEffect(() => {
+      return () => {
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current)
+        }
+      }
+    }, [])
 
     const handleCopy = async (e: React.MouseEvent) => {
       e.preventDefault()
@@ -45,7 +55,10 @@ const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(
         await navigator.clipboard.writeText(url)
         setIsCopied(true)
         toast.success('Link copied')
-        setTimeout(() => setIsCopied(false), 2000)
+        if (copyTimerRef.current !== null) {
+          window.clearTimeout(copyTimerRef.current)
+        }
+        copyTimerRef.current = window.setTimeout(() => setIsCopied(false), 2000)
       } catch {
         toast.error('Failed to copy')
       }
@@ -57,12 +70,12 @@ const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(
         label="Open link"
         className={cn(!isLast && 'card-link-rule', className)}
       >
-        <div className="flex items-start justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
+        <div className="flex h-full items-start justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5">
           <Link
             ref={ref}
             href={url}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isMailto ? undefined : '_blank'}
+            rel={isMailto ? undefined : 'noopener noreferrer'}
             prefetch={false}
             onClick={() => onTrackClick?.()}
             className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4"

@@ -1,10 +1,11 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import QRCode from 'qrcode'
 import { Check, Contact, Copy, Download, QrCode, Sparkles, UserCheck, X } from 'lucide-react'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
-import { triggerModal, useActiveModal } from '@/hooks/use-modals'
+import { isAnyModalOpen, triggerModal, useActiveModal } from '@/hooks/use-modals'
 import { data } from '@/constants'
 import { buildVCard, downloadVCard } from '@/lib/links'
 import { Button } from '@/components/ui/button'
@@ -27,7 +28,7 @@ export function QrModal() {
 
   const targetUrl: string =
     typeof window !== 'undefined' && window.location?.href
-      ? window.location.href
+      ? window.location.href.split('#')[0] || window.location.origin
       : data.siteUrl || 'https://links.harshhaareddy.com'
 
   useEffect(() => {
@@ -82,9 +83,13 @@ export function QrModal() {
         target?.isContentEditable
 
       if ((e.key === 'q' || e.key === 'Q') && !isInput && !e.ctrlKey && !e.metaKey) {
-        e.preventDefault()
-        if (open) closeModal()
-        else triggerModal('qr')
+        if (open) {
+          e.preventDefault()
+          closeModal()
+        } else if (!isAnyModalOpen()) {
+          e.preventDefault()
+          triggerModal('qr')
+        }
       } else if (e.key === 'Escape' && open) {
         closeModal()
       }
@@ -138,7 +143,7 @@ export function QrModal() {
       aria-label="QR Code and Conference Pass"
     >
       <Frame
-        className="w-full max-w-md overflow-hidden shadow-2xl"
+        className="max-h-[90dvh] w-full max-w-md overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <FrameHeader label="Network Pass / QR Code">
@@ -158,7 +163,7 @@ export function QrModal() {
           </div>
         </FrameHeader>
 
-        <FrameBody className="space-y-4 p-4 sm:p-6">
+        <FrameBody className="max-h-[calc(90dvh-3.75rem)] space-y-4 overflow-y-auto p-4 sm:p-6">
           {/* Tab Switcher */}
           <div className="flex border border-border bg-muted/20 p-1">
             <button
@@ -207,9 +212,12 @@ export function QrModal() {
             <div className="flex flex-col items-center space-y-4 py-2">
               <div className="relative rounded-none border-2 border-foreground/30 bg-white p-3 shadow-lg">
                 {qrDataUrl ? (
-                  <img
+                  <Image
                     src={qrDataUrl}
                     alt={`QR code for ${targetUrl}`}
+                    width={224}
+                    height={224}
+                    unoptimized
                     className="size-56 object-contain"
                   />
                 ) : (
@@ -270,11 +278,13 @@ export function QrModal() {
 
                 {/* Attendee Profile Section */}
                 <div className="mt-4 flex items-center gap-4">
-                  <div className="relative size-16 shrink-0 border border-border">
-                    <img
+                  <div className="relative size-16 shrink-0 overflow-hidden border border-border">
+                    <Image
                       src={data.avatar}
                       alt={data.name}
-                      className="size-full object-cover"
+                      fill
+                      sizes="64px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
@@ -304,9 +314,12 @@ export function QrModal() {
 
                   <div className="border border-border bg-white p-1 shadow-sm">
                     {badgeQrUrl ? (
-                      <img
+                      <Image
                         src={badgeQrUrl}
                         alt="Badge QR"
+                        width={64}
+                        height={64}
+                        unoptimized
                         className="size-16 object-contain"
                       />
                     ) : (
@@ -338,9 +351,12 @@ export function QrModal() {
             <div className="flex flex-col items-center space-y-4 py-2">
               <div className="rounded-none border-2 border-foreground/30 bg-white p-3 shadow-lg">
                 {vcardQrUrl ? (
-                  <img
+                  <Image
                     src={vcardQrUrl}
                     alt={`Contact card QR for ${data.name}`}
+                    width={224}
+                    height={224}
+                    unoptimized
                     className="size-56 object-contain"
                   />
                 ) : (

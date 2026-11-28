@@ -23,7 +23,7 @@ import { handleAnchorClick } from '@/lib/scroll-utils'
 import { HoverMark } from '@/components/hover-mark'
 import { BracketTitle, Corners } from '@/components/frame'
 import { TelemetryBadge } from '@/components/telemetry-badge'
-import { triggerModal } from '@/hooks/use-modals'
+import { acquireScrollLock, releaseScrollLock, triggerModal } from '@/hooks/use-modals'
 import { cn } from '@/lib/utils'
 import { data } from '@/constants'
 
@@ -67,12 +67,12 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Lock body scroll on mobile sheet open
+  // Lock body scroll on mobile sheet open using shared ref-counted lock
   useEffect(() => {
-    if (isMobileMenuOpen) document.body.style.overflow = 'hidden'
-    else document.body.style.overflow = ''
+    if (!isMobileMenuOpen) return
+    acquireScrollLock()
     return () => {
-      document.body.style.overflow = ''
+      releaseScrollLock()
     }
   }, [isMobileMenuOpen])
 
@@ -91,9 +91,7 @@ export function Header() {
 
   const openPalette = () => {
     closeMobileMenu()
-    window.dispatchEvent(
-      new KeyboardEvent('keydown', { key: 'k', metaKey: true, bubbles: true })
-    )
+    triggerModal('palette')
   }
 
   const handleShare = async () => {
@@ -108,7 +106,14 @@ export function Header() {
 
   return (
     <header className="site-header pointer-events-none fixed top-0 right-0 left-0 z-50 w-full max-w-full overflow-x-clip">
-      <div className="site-shell pointer-events-auto min-w-0 pt-3 sm:pt-4">
+      {isMobileMenuOpen && (
+        <div
+          aria-hidden
+          onClick={closeMobileMenu}
+          className="pointer-events-auto fixed inset-0 z-0 bg-background/40 backdrop-blur-[1px] md:hidden"
+        />
+      )}
+      <div className="site-shell pointer-events-auto relative z-10 min-w-0 pt-3 sm:pt-4">
         <div
           className={cn(
             'relative flex h-12 items-center justify-between overflow-hidden border border-border px-4 transition-[background-color,box-shadow] duration-300 sm:h-14 sm:px-5',
@@ -234,7 +239,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative -mt-px w-full min-w-0 max-w-full overflow-x-clip overflow-y-hidden border border-t-0 border-border bg-background shadow-2xl backdrop-blur-md md:hidden"
+              className="relative -mt-px max-h-[calc(100dvh-4.5rem)] w-full min-w-0 max-w-full overflow-x-clip overflow-y-auto border border-t-0 border-border bg-background shadow-2xl backdrop-blur-md md:hidden"
               aria-label="Mobile Navigation"
             >
               <Corners />
@@ -359,6 +364,7 @@ export function Header() {
                         rel="noopener noreferrer"
                         aria-label={title}
                         title={title}
+                        onClick={closeMobileMenu}
                         className="flex items-center justify-center border-r border-border py-2.5 text-muted-foreground transition-colors last:border-r-0 hover:bg-muted/40 hover:text-foreground"
                       >
                         <Icon className="size-4" />

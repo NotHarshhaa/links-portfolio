@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { format } from 'date-fns'
+import { format, parseISO } from 'date-fns'
 import {
   ContributionGraph,
   ContributionGraphBlock,
@@ -40,6 +40,10 @@ function computeStats(activities: Activity[]) {
   const todayKey = format(new Date(), 'yyyy-MM-dd')
   let end = sorted.length - 1
   while (end >= 0 && sorted[end]!.date > todayKey) end--
+  // Allow an in-progress day (today with 0 commits so far) without breaking yesterday's streak
+  if (end >= 0 && sorted[end]!.date === todayKey && sorted[end]!.count === 0) {
+    end--
+  }
   for (let i = end; i >= 0; i--) {
     if ((sorted[i]?.count ?? 0) > 0) currentStreak++
     else break
@@ -109,30 +113,32 @@ export function GitHubActivity({
 
   useEffect(() => {
     let cancelled = false
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 10000)
 
     async function load() {
       try {
         const year = new Date().getFullYear()
-        const controller = new AbortController()
-        const timeout = setTimeout(() => controller.abort(), 10000)
-
         const res = await fetch(
           `${CONTRIBUTIONS_API}/v4/${GITHUB_USERNAME}?y=${year}`,
           { signal: controller.signal }
         )
-        clearTimeout(timeout)
 
         if (!res.ok) throw new Error(`GitHub contributions API error: ${res.status}`)
         const data = await res.json()
         if (!cancelled) setActivities(data.contributions ?? [])
       } catch {
         if (!cancelled) setFailed(true)
+      } finally {
+        clearTimeout(timeout)
       }
     }
 
     load()
     return () => {
       cancelled = true
+      clearTimeout(timeout)
+      controller.abort()
     }
   }, [])
 
@@ -184,7 +190,7 @@ export function GitHubActivity({
                   value={stats.bestDay.count}
                   hint={
                     stats.bestDay.date
-                      ? format(new Date(stats.bestDay.date), 'dd MMM')
+                      ? format(parseISO(stats.bestDay.date), 'dd MMM')
                       : '—'
                   }
                 />
@@ -222,7 +228,7 @@ export function GitHubActivity({
                         dayIndex={dayIndex}
                         weekIndex={weekIndex}
                       >
-                        <title>{`${activity.count} contribution${activity.count !== 1 ? 's' : ''} on ${format(new Date(activity.date), 'dd MMM yyyy')}`}</title>
+                        <title>{`${activity.count} contribution${activity.count !== 1 ? 's' : ''} on ${format(parseISO(activity.date), 'dd MMM yyyy')}`}</title>
                       </ContributionGraphBlock>
                     )}
                   </ContributionGraphCalendar>

@@ -106,12 +106,12 @@ export const LEARNING_HUB = [
   {
     title: 'Docs Portal',
     description: 'DevOps, Cloud & AI documentation',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://docs.prodevopsguytech.com'
   },
   {
     title: 'Projects Hub',
     description: 'Hands-on real-world projects',
-    url: 'https://github.com/NotHarshhaa/DevOps-Projects'
+    url: 'https://projects.prodevopsguytech.com'
   },
   {
     title: 'Kubernetes Learning',
@@ -121,32 +121,32 @@ export const LEARNING_HUB = [
   {
     title: 'Docker to Kubernetes',
     description: 'Complete container journey',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://dockertok8s.prodevopsguytech.com'
   },
   {
     title: 'MLOps Generator',
     description: 'Production-ready MLOps templates',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://mlops-gen.prodevopsguytech.com'
   },
   {
     title: 'DevOps Generator',
     description: 'DevOps project scaffolding',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://devops-gen.prodevopsguytech.com'
   },
   {
     title: 'AWS Infra Generator',
     description: 'AWS infrastructure templates',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://aws-infra.prodevopsguytech.com'
   },
   {
     title: 'Monitoring in a Box',
     description: 'Observability stack',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://devops-monitoring-in-a-box.vercel.app'
   },
   {
     title: 'AI Platform Engineering',
     description: 'AI infrastructure resources',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://ai-platform-handbook.prodevopsguytech.com'
   },
   {
     title: 'Agentic AI',
@@ -161,6 +161,6 @@ export const LEARNING_HUB = [
   {
     title: 'Repositories Hub',
     description: 'Open-source projects',
-    url: 'https://github.com/NotHarshhaa'
+    url: 'https://repos.prodevopsguytech.com'
   }
 ]

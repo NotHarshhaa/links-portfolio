@@ -2,19 +2,62 @@
 
 import { useEffect, useState } from 'react'
 
-export type ModalType = 'qr' | 'telemetry' | 'terminal' | null
+export type ModalType =
+  | 'qr'
+  | 'telemetry'
+  | 'terminal'
+  | 'palette'
+  | 'help'
+  | null
 
 const EVENT_NAME = 'app:open-modal'
 
+let currentModal: ModalType = null
+let lockCount = 0
+let savedOverflow = ''
+
+/**
+ * Ref-counted body scroll lock shared across modals and the mobile nav drawer
+ * so closing one overlay never clobbers another overlay's scroll lock.
+ */
+export function acquireScrollLock() {
+  if (typeof document === 'undefined') return
+  if (lockCount === 0) {
+    savedOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+  }
+  lockCount += 1
+}
+
+export function releaseScrollLock() {
+  if (typeof document === 'undefined' || lockCount === 0) return
+  lockCount -= 1
+  if (lockCount === 0) {
+    document.body.style.overflow = savedOverflow
+  }
+}
+
+export function isAnyModalOpen(): boolean {
+  return currentModal !== null
+}
+
 export function triggerModal(modal: ModalType) {
   if (typeof window === 'undefined') return
-  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: modal }))
+  const next = modal
+  if (next !== null && currentModal === null) {
+    acquireScrollLock()
+  } else if (next === null && currentModal !== null) {
+    releaseScrollLock()
+  }
+  currentModal = next
+  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: next }))
 }
 
 export function useActiveModal() {
-  const [activeModal, setActiveModal] = useState<ModalType>(null)
+  const [activeModal, setActiveModal] = useState<ModalType>(() => currentModal)
 
   useEffect(() => {
+    setActiveModal(currentModal)
     const handler = (event: Event) => {
       const custom = event as CustomEvent<ModalType>
       setActiveModal(custom.detail)
@@ -23,20 +66,6 @@ export function useActiveModal() {
     window.addEventListener(EVENT_NAME, handler)
     return () => window.removeEventListener(EVENT_NAME, handler)
   }, [])
-
-  // Lock background scroll and preserve scroll position
-  useEffect(() => {
-    if (activeModal) {
-      const scrollY = window.scrollY
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-
-      return () => {
-        document.body.style.overflow = prevOverflow
-        window.scrollTo(0, scrollY)
-      }
-    }
-  }, [activeModal])
 
   return {
     activeModal,

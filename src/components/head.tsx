@@ -7,15 +7,19 @@ export function Head({ metadata }: { metadata: Metadata }) {
   const description =
     metadata.description?.toString() ||
     'DevOps Engineer • Passionate DevOps Engineer on a mission to automate everything and scale cloud infrastructures efficiently. • Loves to build and break things. Always learning and sharing knowledge. • Open to new opportunities and challenges. • Based in Hyderabad, India 🌏'
+  const keywords = Array.isArray(metadata.keywords)
+    ? metadata.keywords.join(', ')
+    : metadata.keywords?.toString()
   const image = 'https://links.harshhaareddy.com/opengraph-image.png'
   const url = 'https://links.harshhaareddy.com'
   const author = 'Harshhaa Vardhan Reddy'
-  const githubHandle = '@NotHarshhaa'
+  const twitterHandle = '@NotHarshhaa'
 
   return (
     <head>
       <title>{title}</title>
       <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
 
       {/* General */}
       <meta charSet="utf-8" />
@@ -37,13 +41,13 @@ export function Head({ metadata }: { metadata: Metadata }) {
       <meta property="og:image:alt" content={author} />
       <meta property="og:image:type" content="image/png" />
 
-      {/* GitHub */}
-      <meta name="github:card" content="summary_large_image" />
-      <meta name="github:creator" content={githubHandle} />
-      <meta name="github:title" content={title} />
-      <meta name="github:description" content={description} />
-      <meta name="github:image" content={image} />
-      <meta name="github:image:alt" content={author} />
+      {/* Twitter / X */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:creator" content={twitterHandle} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content={author} />
 
       {/* Icons & Manifest */}
       <link rel="icon" href="/favicon.ico" />

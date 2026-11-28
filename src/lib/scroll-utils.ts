@@ -12,38 +12,58 @@ export const scrollToElement = (
 ) => {
   const {
     offset = 100, // Default offset for fixed header
-    behavior = 'smooth',
+    behavior,
     focus = true
   } = options
 
-  const element = document.getElementById(elementId)
+  const reduceMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const resolvedBehavior: ScrollBehavior =
+    behavior ?? (reduceMotion ? 'auto' : 'smooth')
 
-  if (!element) {
-    console.warn(`Element with id "${elementId}" not found`)
-    return
-  }
+  const performScroll = (element: HTMLElement) => {
+    const elementPosition = element.getBoundingClientRect().top
+    const offsetPosition = elementPosition + window.scrollY - offset
 
-  const elementPosition = element.getBoundingClientRect().top
-  const offsetPosition = elementPosition + window.pageYOffset - offset
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: resolvedBehavior
+    })
 
-  window.scrollTo({
-    top: offsetPosition,
-    behavior
-  })
+    // Update URL without triggering scroll
+    window.history.pushState(null, '', `#${elementId}`)
 
-  // Update URL without triggering scroll
-  window.history.pushState(null, '', `#${elementId}`)
-
-  // Focus the element for accessibility
-  if (focus) {
-    // Use setTimeout to ensure scroll completes before focusing
-    setTimeout(() => {
-      element.focus({ preventScroll: true })
+    // Focus the element for accessibility
+    if (focus) {
       if (!element.hasAttribute('tabindex')) {
         element.setAttribute('tabindex', '-1')
       }
-    }, behavior === 'smooth' ? 500 : 0)
+      setTimeout(() => {
+        element.focus({ preventScroll: true })
+      }, resolvedBehavior === 'smooth' ? 500 : 0)
+    }
   }
+
+  const element = document.getElementById(elementId)
+  if (element) {
+    performScroll(element)
+    return
+  }
+
+  // Section may be hidden behind an active filter or search query — ask HomePage to reveal it
+  window.dispatchEvent(
+    new CustomEvent('app:reveal-section', { detail: { id: elementId } })
+  )
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const revealed = document.getElementById(elementId)
+      if (revealed) {
+        performScroll(revealed)
+      }
+    })
+  })
 }
 
 export const handleAnchorClick = (

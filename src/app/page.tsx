@@ -33,7 +33,7 @@ import { ConnectSection } from '@/components/home/connect-section'
 import { LearningHub } from '@/components/home/learning-hub'
 import { GitHubActivity } from '@/components/github-activity'
 import { getAllLinks, getFeaturedLinks } from '@/lib/links'
-import { exportLinksMarkdown, exportLinksJSON, copyAllLinks } from '@/lib/export-links'
+import { exportLinksMarkdown, copyAllLinks } from '@/lib/export-links'
 import { data } from '@/constants'
 import { IMPACT_STATS, SPECIALTIES } from '@/data/personal'
 import { cn } from '@/lib/utils'
@@ -70,6 +70,16 @@ export default function HomePage() {
   const { favorites, toggleFavorite, isFavorite } = useFavorites()
 
   const allLinks = useMemo(() => getAllLinks(), [])
+
+  // Reveal hidden sections when user navigates via header/footer anchor links
+  useEffect(() => {
+    const onRevealSection = () => {
+      setFilter('all')
+      setSearchQuery('')
+    }
+    window.addEventListener('app:reveal-section', onRevealSection)
+    return () => window.removeEventListener('app:reveal-section', onRevealSection)
+  }, [])
 
   useEffect(() => {
     let active = true
@@ -131,10 +141,13 @@ export default function HomePage() {
     }
   }, [searchQuery])
 
-  const catalogByUrl = useMemo(
-    () => Object.fromEntries(allLinks.map((item) => [item.url, item])),
-    [allLinks]
-  )
+  const catalogByUrl = useMemo(() => {
+    const map: Record<string, (typeof allLinks)[number]> = {}
+    for (const item of allLinks) {
+      if (!map[item.url]) map[item.url] = item
+    }
+    return map
+  }, [allLinks])
 
   const favoriteItems = favorites
     .map((url) => catalogByUrl[url])
@@ -144,7 +157,8 @@ export default function HomePage() {
       if (!query) return true
       return (
         item.title.toLowerCase().includes(query) ||
-        item.url.toLowerCase().includes(query)
+        item.url.toLowerCase().includes(query) ||
+        item.description?.toLowerCase().includes(query)
       )
     })
 
@@ -159,19 +173,34 @@ export default function HomePage() {
   })
 
   const recentItems = recentVisits
-    .map((visit) => catalogByUrl[visit.url])
+    .map(
+      (visit) =>
+        allLinks.find((l) => l.url === visit.url && l.title === visit.title) ??
+        catalogByUrl[visit.url]
+    )
     .filter((item): item is NonNullable<typeof item> => Boolean(item))
     .filter(
       (item) =>
         !searchQuery.trim() ||
-        item.title.toLowerCase().includes(searchQuery.toLowerCase())
+        item.title.toLowerCase().includes(searchQuery.toLowerCase().trim()) ||
+        item.url.toLowerCase().includes(searchQuery.toLowerCase().trim())
     )
 
   const show = (section: FilterId) => filter === 'all' || filter === section
   const totalVisible =
-    filteredData.socials.length +
-    filteredData.communities.length +
-    filteredData.resources.length
+    filter === 'socials'
+      ? filteredData.socials.length
+      : filter === 'communities'
+        ? filteredData.communities.length
+        : filter === 'resources'
+          ? filteredData.resources.length
+          : filteredData.socials.length +
+            filteredData.communities.length +
+            filteredData.resources.length
+
+  const hasPrePersonalSections =
+    filter === 'all' &&
+    (favoriteItems.length > 0 || featuredItems.length > 0 || !searchQuery)
 
   const resume = data.contacts.find((c) => c.title.toLowerCase() === 'resume')
 
@@ -301,7 +330,7 @@ export default function HomePage() {
                         </p>
                       </div>
                     ))}
-                    <div className="group col-span-2 bg-background px-3 py-3 transition-colors hover:bg-muted/20 sm:col-span-1">
+                    <div className="group col-span-2 bg-background px-3 py-3 transition-colors hover:bg-muted/20 sm:col-span-2 xl:col-span-1">
                       <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                         {githubFollowers?.toLocaleString('en') ?? '—'}
                       </p>
@@ -352,7 +381,7 @@ export default function HomePage() {
               {/* Search, Filter, Sort & View Toolbar */}
               <div className="space-y-4 border-t border-border p-5 sm:p-7">
                 <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                  <SearchBar onSearch={setSearchQuery} />
+                  <SearchBar value={searchQuery} onSearch={setSearchQuery} />
                   <div className="flex min-w-0 flex-wrap items-center gap-2 sm:justify-end">
                     <p className="basis-full font-mono text-[10px] text-muted-foreground tabular-nums sm:basis-auto sm:text-[11px]">
                       {totalVisible} links · {favorites.length} saved
@@ -369,7 +398,7 @@ export default function HomePage() {
                     </button>
                     <button
                       type="button"
-                      onClick={() => copyAllLinks()}
+                      onClick={() => void copyAllLinks()}
                       title="Copy all links to clipboard"
                       className="border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground inline-flex items-center gap-1"
                     >
@@ -575,7 +604,7 @@ export default function HomePage() {
           </>
         )}
 
-        <StripedBox />
+        {hasPrePersonalSections && <StripedBox />}
 
         {/* Personal Network Section */}
         {show('socials') && (
@@ -592,7 +621,7 @@ export default function HomePage() {
           />
         )}
 
-        <StripedBox />
+        {filter === 'all' && <StripedBox />}
 
         {/* Community Network Section */}
         {show('communities') && (
@@ -609,7 +638,7 @@ export default function HomePage() {
           />
         )}
 
-        <StripedBox />
+        {filter === 'all' && <StripedBox />}
 
         {/* Resources Section */}
         {show('resources') && (
@@ -679,23 +708,25 @@ function LinkSection({
             </p>
           </FrameBody>
         ) : viewMode === 'grid' ? (
-          <div className="grid gap-px bg-border sm:grid-cols-2">
+          <ul className="grid gap-px bg-border sm:grid-cols-2">
             {sortedItems.map((item) => (
-              <div key={`${id}-${item.url}`} className="bg-background">
-                <CardLink
-                  {...item}
-                  isLast={true}
-                  className="border-b-0 h-full"
-                  isFavorite={isFavorite(item.url)}
-                  onToggleFavorite={() => onToggleFavorite(item.url)}
-                  visits={visitCounts[item.url]}
-                  onTrackClick={() => {
-                    trackClick(item.url, item.title)
-                  }}
-                />
-              </div>
+              <CardLink
+                key={`${id}-${item.url}`}
+                {...item}
+                isLast={true}
+                className="h-full bg-background"
+                isFavorite={isFavorite(item.url)}
+                onToggleFavorite={() => onToggleFavorite(item.url)}
+                visits={visitCounts[item.url]}
+                onTrackClick={() => {
+                  trackClick(item.url, item.title)
+                }}
+              />
             ))}
-          </div>
+            {sortedItems.length % 2 === 1 && (
+              <li aria-hidden className="hidden bg-background sm:block" />
+            )}
+          </ul>
         ) : (
           <ul>
             {sortedItems.map((item, index) => (

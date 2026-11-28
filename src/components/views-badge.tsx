@@ -64,7 +64,7 @@ function AnimatedNumber({ value }: { value: number }) {
   return (
     <span className="inline-flex tabular-nums">
       {digits.map((char, i) => (
-        <FlipDigit key={`${i}-${char}`} digit={char} index={i} />
+        <FlipDigit key={i} digit={char} index={i} />
       ))}
     </span>
   )
@@ -74,6 +74,7 @@ function AnimatedNumber({ value }: { value: number }) {
 
 export function ViewsBadge({ className }: { className?: string }) {
   const [views, setViews] = useState<number | null>(null)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -88,7 +89,7 @@ export function ViewsBadge({ className }: { className?: string }) {
         if (!counted) sessionStorage.setItem('views-counted', '1')
         if (!cancelled) setViews(data.views)
       } catch {
-        // Leave the badge hidden on failure rather than showing a wrong count
+        if (!cancelled) setFailed(true)
       }
     }
 
@@ -97,6 +98,8 @@ export function ViewsBadge({ className }: { className?: string }) {
       cancelled = true
     }
   }, [])
+
+  if (failed && views === null) return null
 
   return (
     <div

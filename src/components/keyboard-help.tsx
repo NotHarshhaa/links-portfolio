@@ -1,7 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import { X } from 'lucide-react'
 import { Frame, FrameBody, FrameHeader } from '@/components/frame'
+import { isAnyModalOpen, triggerModal, useActiveModal } from '@/hooks/use-modals'
 
 const shortcuts = [
   { keys: '⌘ K', action: 'Open command palette' },
@@ -14,7 +16,8 @@ const shortcuts = [
 ]
 
 export function KeyboardHelp() {
-  const [open, setOpen] = useState(false)
+  const { activeModal, closeModal } = useActiveModal()
+  const open = activeModal === 'help'
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -26,32 +29,40 @@ export function KeyboardHelp() {
 
       if (typing) return
 
-      if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+      if ((e.key === '?' || (e.shiftKey && e.key === '/')) && !e.ctrlKey && !e.metaKey) {
         e.preventDefault()
-        setOpen((value) => !value)
+        if (open) closeModal()
+        else if (!isAnyModalOpen()) triggerModal('help')
+      } else if (e.key === 'Escape' && open) {
+        closeModal()
       }
-      if (e.key === 'Escape') setOpen(false)
     }
 
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [open, closeModal])
 
   if (!open) return null
 
   return (
     <div
       className="fixed inset-0 z-[80] flex items-center justify-center bg-background/70 px-4 backdrop-blur-sm"
-      onClick={() => setOpen(false)}
+      onClick={closeModal}
       role="dialog"
       aria-modal="true"
       aria-label="Keyboard shortcuts"
     >
       <Frame className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <FrameHeader label="Shortcuts">
-          <kbd className="border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            ESC
-          </kbd>
+          <button
+            type="button"
+            onClick={closeModal}
+            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+            aria-label="Close shortcuts"
+          >
+            <X className="size-3 sm:hidden" />
+            <span>ESC</span>
+          </button>
         </FrameHeader>
         <FrameBody className="p-0 sm:p-0">
           <ul>

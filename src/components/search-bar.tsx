@@ -3,24 +3,36 @@
 import { useState, useEffect, useRef } from 'react'
 import { Search, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { isAnyModalOpen } from '@/hooks/use-modals'
 import { cn } from '@/lib/utils'
 
 interface SearchBarProps {
+  value?: string
   onSearch: (query: string) => void
   placeholder?: string
   className?: string
 }
 
 export function SearchBar({
+  value,
   onSearch,
   placeholder = 'Search links...',
   className
 }: SearchBarProps) {
-  const [query, setQuery] = useState('')
+  const [internalQuery, setInternalQuery] = useState('')
   const inputRef = useRef<HTMLInputElement>(null)
+  const isControlled = value !== undefined
+  const query = isControlled ? value : internalQuery
+
+  const setQuery = (next: string) => {
+    if (!isControlled) setInternalQuery(next)
+    onSearch(next)
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isAnyModalOpen()) return
+
       const target = e.target as HTMLElement | null
       const typing =
         target?.tagName === 'INPUT' ||
@@ -28,23 +40,29 @@ export function SearchBar({
         target?.isContentEditable
 
       if (e.key === 'Escape') {
-        setQuery('')
-        onSearch('')
-        inputRef.current?.blur()
+        const isFocused = document.activeElement === inputRef.current
+        if (isFocused || query) {
+          setQuery('')
+          inputRef.current?.blur()
+        }
+        return
       }
 
-      if (!typing && e.key === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (
+        !typing &&
+        e.key.toLowerCase() === 'f' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey
+      ) {
         e.preventDefault()
         inputRef.current?.focus()
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [onSearch])
-
-  useEffect(() => {
-    onSearch(query)
-  }, [query, onSearch])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, onSearch, isControlled])
 
   return (
     <div className={cn('relative w-full max-w-md', className)}>
@@ -63,10 +81,7 @@ export function SearchBar({
           <Button
             variant="ghost"
             size="icon-xs"
-            onClick={() => {
-              setQuery('')
-              onSearch('')
-            }}
+            onClick={() => setQuery('')}
             aria-label="Clear search"
           >
             <X className="size-3.5" />
