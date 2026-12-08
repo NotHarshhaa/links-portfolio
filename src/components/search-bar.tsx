@@ -87,7 +87,7 @@ export function SearchBar({
             <X className="size-3.5" />
           </Button>
         ) : (
-          <kbd className="hidden border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline">
+          <kbd className="hidden border border-border px-1.5 py-0.5 font-mono text-3xs text-muted-foreground sm:inline">
             F
           </kbd>
         )}

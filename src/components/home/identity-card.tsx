@@ -29,12 +29,12 @@ export function IdentityCard({
         aria-hidden
         className="pointer-events-none absolute -top-px left-4 z-10 h-px w-8 bg-signal/80"
       />
-      <div className="flex items-center justify-between border-b border-border px-3 py-2 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
+      <div className="flex items-center justify-between border-b border-border px-3 py-2 font-mono text-3xs tracking-[0.16em] text-muted-foreground uppercase">
         <span>identity.card</span>
-        <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 text-success">
           <span className="relative flex size-1.5">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-success" />
           </span>
           verified
         </span>
@@ -59,7 +59,7 @@ export function IdentityCard({
               className="animate-scanline pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-transparent via-signal/25 to-transparent"
             />
           </div>
-          <span className="absolute -right-2 -bottom-2 border border-border bg-background px-2 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-foreground uppercase shadow-hard">
+          <span className="absolute -right-2 -bottom-2 border border-border bg-background px-2 py-1 font-mono text-3xs font-semibold tracking-[0.14em] text-foreground uppercase shadow-hard">
             5+ yrs
           </span>
         </div>
@@ -70,17 +70,17 @@ export function IdentityCard({
           <p className="font-heading text-lg font-semibold tracking-tight">
             {name}
           </p>
-          <p className="mt-0.5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+          <p className="mt-0.5 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase">
             {role}
           </p>
         </div>
 
-        <div className="flex items-center gap-1.5 border-r border-border px-3.5 py-2.5 text-[11px] text-muted-foreground">
+        <div className="flex items-center gap-1.5 border-r border-border px-3.5 py-2.5 text-2xs text-muted-foreground">
           <MapPin className="size-3 text-muted-foreground/70" />
           Hyderabad, IN
         </div>
-        <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-[11px] text-muted-foreground tabular-nums">
-          <span className="text-[9px] tracking-[0.14em] uppercase opacity-60">
+        <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-2xs text-muted-foreground tabular-nums">
+          <span className="text-4xs tracking-[0.14em] uppercase opacity-60">
             local
           </span>
           <Clock className="text-foreground" />
@@ -88,7 +88,7 @@ export function IdentityCard({
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-border bg-muted/20 px-3.5 py-2">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-emerald-600 uppercase dark:text-emerald-400">
+        <span className="inline-flex items-center gap-1.5 font-mono text-3xs tracking-[0.14em] text-success uppercase">
           <BadgeCheck className="size-3" />
           open to build
         </span>
@@ -100,7 +100,7 @@ export function IdentityCard({
               'repeating-linear-gradient(90deg, var(--foreground) 0, var(--foreground) 1px, transparent 1px, transparent 3px, var(--foreground) 3px, var(--foreground) 5px, transparent 5px, transparent 7px)',
           }}
         />
-        <span className="font-mono text-[9px] tracking-[0.12em] text-muted-foreground/60">
+        <span className="font-mono text-4xs tracking-[0.12em] text-muted-foreground/60">
           PFE-2026
         </span>
       </div>

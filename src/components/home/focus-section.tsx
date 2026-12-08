@@ -11,7 +11,7 @@ export function FocusSection() {
       <div className="grid min-w-0 gap-4 lg:grid-cols-2">
         <Frame className="flex min-w-0 flex-col">
           <FrameHeader label="Current Focus">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
+            <span className="font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
               {CURRENT_FOCUS.length} tracks
             </span>
           </FrameHeader>
@@ -45,7 +45,7 @@ export function FocusSection() {
                 <Compass className="size-4 text-signal" />
               </span>
               <div>
-                <p className="font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+                <p className="font-mono text-4xs tracking-[0.18em] text-signal uppercase">
                   North star
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -59,7 +59,7 @@ export function FocusSection() {
 
         <Frame className="flex min-w-0 flex-col">
           <FrameHeader label="Areas of Expertise">
-            <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
+            <span className="font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
               {EXPERTISE.length} domains
             </span>
           </FrameHeader>
@@ -74,7 +74,7 @@ export function FocusSection() {
                 <span className="text-xs leading-snug text-muted-foreground transition-colors group-hover:text-foreground">
                   {item}
                 </span>
-                <span className="ml-auto font-mono text-[9px] text-muted-foreground/30 tabular-nums">
+                <span className="ml-auto font-mono text-4xs text-muted-foreground/30 tabular-nums">
                   {String(index + 1).padStart(2, '0')}
                 </span>
               </div>

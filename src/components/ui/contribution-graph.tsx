@@ -342,7 +342,7 @@ export const ContributionGraphCalendar = ({
       {...props}
     >
       <svg
-        className="block overflow-visible font-mono text-[9px]"
+        className="block overflow-visible font-mono text-4xs"
         height={height}
         viewBox={`0 0 ${width} ${height}`}
         width={width}
@@ -401,7 +401,7 @@ export const ContributionGraphTotalCount = ({
   }
 
   return (
-    <div className={cn('text-muted-foreground font-mono text-[10px] uppercase', className)} {...props}>
+    <div className={cn('text-muted-foreground font-mono text-3xs uppercase', className)} {...props}>
       {labels.totalCount
         ? labels.totalCount
             .replace('{{count}}', String(totalCount))
@@ -423,7 +423,7 @@ export const ContributionGraphLegend = ({
   const { labels, maxLevel, blockSize, blockRadius } = useContributionGraph();
 
   return (
-    <div className={cn('flex items-center gap-1 font-mono text-[9px] text-muted-foreground', className)} {...props}>
+    <div className={cn('flex items-center gap-1 font-mono text-4xs text-muted-foreground', className)} {...props}>
       <span className="mr-0.5">{labels.legend?.less || 'Less'}</span>
       {new Array(maxLevel + 1).fill(undefined).map((_, level) =>
         children ? (

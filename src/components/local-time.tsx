@@ -28,7 +28,7 @@ export function LocalTime({
     : '--:--'
 
   return (
-    <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+    <span className="font-mono text-2xs text-muted-foreground tabular-nums">
       {location} · {time} IST
     </span>
   )

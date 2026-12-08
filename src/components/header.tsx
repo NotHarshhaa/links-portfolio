@@ -244,10 +244,10 @@ export function Header() {
             >
               <Corners />
               <div className="flex items-center justify-between border-b border-border bg-muted/20 px-4 py-2.5">
-                <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                <span className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                   Navigate
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground/60">
+                <span className="font-mono text-3xs text-muted-foreground/60">
                   {navItems.length} sections
                 </span>
               </div>
@@ -273,7 +273,7 @@ export function Header() {
                       className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm text-muted-foreground transition-colors group-hover/mark:text-foreground"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="font-mono text-[10px] tracking-wider text-muted-foreground/50 tabular-nums">
+                        <span className="font-mono text-3xs tracking-wider text-muted-foreground/50 tabular-nums">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         {item.label}
@@ -286,7 +286,7 @@ export function Header() {
 
               <div className="border-t border-border bg-muted/10 p-3">
                 <div className="flex flex-col gap-2">
-                  <div className="px-1 font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                  <div className="px-1 font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                     Platform Tools
                   </div>
 
@@ -299,7 +299,7 @@ export function Header() {
                       <Search className="size-3.5 text-foreground/70" />
                       <span className="font-medium text-foreground">Command Palette</span>
                     </div>
-                    <kbd className="border border-border/80 bg-muted px-1.5 py-0.5 text-[10px] font-semibold">
+                    <kbd className="border border-border/80 bg-muted px-1.5 py-0.5 text-3xs font-semibold">
                       ⌘K
                     </kbd>
                   </button>
@@ -308,7 +308,7 @@ export function Header() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="font-mono text-[11px] gap-1 px-2"
+                      className="font-mono text-2xs gap-1 px-2"
                       onClick={() => {
                         triggerModal('terminal')
                         closeMobileMenu()
@@ -320,7 +320,7 @@ export function Header() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="font-mono text-[11px] gap-1 px-2"
+                      className="font-mono text-2xs gap-1 px-2"
                       onClick={() => {
                         triggerModal('qr')
                         closeMobileMenu()
@@ -332,13 +332,13 @@ export function Header() {
                     <Button
                       variant="outline"
                       size="sm"
-                      className="font-mono text-[11px] gap-1 px-2"
+                      className="font-mono text-2xs gap-1 px-2"
                       onClick={() => {
                         triggerModal('telemetry')
                         closeMobileMenu()
                       }}
                     >
-                      <span className="size-1.5 rounded-full bg-emerald-500 inline-block mr-0.5" />
+                      <span className="size-1.5 rounded-full bg-success inline-block mr-0.5" />
                       Status
                     </Button>
                   </div>

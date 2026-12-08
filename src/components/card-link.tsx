@@ -106,7 +106,7 @@ const CardLink = forwardRef<HTMLAnchorElement, CardLinkProps>(
 
           <div className="relative z-20 mt-0.5 flex shrink-0 items-center gap-0.5">
             {typeof visits === 'number' && visits > 0 && (
-              <span className="hidden px-1.5 font-mono text-[10px] text-muted-foreground tabular-nums sm:inline">
+              <span className="hidden px-1.5 font-mono text-3xs text-muted-foreground tabular-nums sm:inline">
                 {visits}×
               </span>
             )}

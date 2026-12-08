@@ -24,13 +24,13 @@ export function Pillars() {
               <div className="flex size-9 items-center justify-center border border-border bg-muted/30 transition-colors group-hover:border-signal/40 group-hover:bg-signal/5">
                 <Icon className="size-4 text-muted-foreground transition-colors group-hover:text-signal" />
               </div>
-              <span className="font-mono text-[10px] tracking-[0.16em] text-muted-foreground/50 tabular-nums">
+              <span className="font-mono text-3xs tracking-[0.16em] text-muted-foreground/50 tabular-nums">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
             <div className="space-y-1.5">
-              <p className="font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+              <p className="font-mono text-4xs tracking-[0.18em] text-signal uppercase">
                 {pillar.kicker}
               </p>
               <h3 className="font-heading text-base font-semibold tracking-tight">
@@ -45,7 +45,7 @@ export function Pillars() {
               {pillar.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="border border-border/80 px-1.5 py-0.5 font-mono text-[9px] tracking-wide text-muted-foreground/80 uppercase"
+                  className="border border-border/80 px-1.5 py-0.5 font-mono text-4xs tracking-wide text-muted-foreground/80 uppercase"
                 >
                   {tag}
                 </li>

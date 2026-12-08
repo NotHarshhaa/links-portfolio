@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Instrument_Sans } from 'next/font/google'
+import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
 import { Head } from '@/components/head'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
@@ -22,6 +22,18 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-space-grotesk',
+  display: 'swap'
+})
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap'
+})
+
 export default function RootLayout({
   children
 }: {
@@ -32,7 +44,9 @@ export default function RootLayout({
       lang="en"
       className={cn(
         'min-h-screen font-sans antialiased',
-        instrumentSans.variable
+        instrumentSans.variable,
+        spaceGrotesk.variable,
+        geistMono.variable
       )}
       suppressHydrationWarning
     >

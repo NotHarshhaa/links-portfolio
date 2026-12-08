@@ -23,7 +23,7 @@ export function AboutSection() {
             href="https://cv.harshhaareddy.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 font-mono text-2xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             Curriculum Vitae
             <ArrowUpRight className="size-3" />
@@ -37,7 +37,7 @@ export function AboutSection() {
             </p>
 
             <details className="group mt-6 border-t border-border pt-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-3xs tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
                 <span>Full engineering profile</span>
                 <span className="flex items-center gap-1.5">
                   <span className="text-muted-foreground/50 group-open:hidden">
@@ -65,7 +65,7 @@ export function AboutSection() {
 
           <aside className="bg-background bg-hatch flex flex-col justify-between gap-8 p-5 sm:p-6">
             <div>
-              <p className="font-mono text-[9px] tracking-[0.18em] text-signal uppercase">
+              <p className="font-mono text-4xs tracking-[0.18em] text-signal uppercase">
                 Open-source impact
               </p>
               <p className="font-heading mt-3 text-5xl font-semibold tracking-tight tabular-nums">
@@ -81,7 +81,7 @@ export function AboutSection() {
               href="https://github.com/NotHarshhaa"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center justify-between gap-3 border-t border-border pt-4 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+              className="group inline-flex items-center justify-between gap-3 border-t border-border pt-4 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
             >
               <span>Explore the repositories</span>
               <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />

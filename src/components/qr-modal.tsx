@@ -148,13 +148,13 @@ export function QrModal() {
       >
         <FrameHeader label="Network Pass / QR Code">
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono text-[10px] text-muted-foreground">
+            <span className="hidden sm:inline font-mono text-3xs text-muted-foreground">
               Press Q or ESC
             </span>
             <button
               type="button"
               onClick={closeModal}
-              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
+              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-2xs font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
               aria-label="Close modal"
             >
               <X className="size-3.5" />
@@ -225,7 +225,7 @@ export function QrModal() {
                 )}
                 {/* Center logo pill */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="rounded-full border-2 border-white bg-black px-2 py-0.5 font-mono text-[10px] font-bold text-white shadow-md">
+                  <div className="rounded-full border-2 border-white bg-black px-2 py-0.5 font-mono text-3xs font-bold text-white shadow-md">
                     HR
                   </div>
                 </div>
@@ -242,7 +242,7 @@ export function QrModal() {
 
               <div className="flex w-full gap-2 pt-1">
                 <Button variant="outline" className="flex-1 gap-1.5 font-mono text-xs" onClick={copyLink}>
-                  {copied ? <Check className="size-3.5 text-emerald-500" /> : <Copy className="size-3.5" />}
+                  {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
                   {copied ? 'Copied' : 'Copy Link'}
                 </Button>
                 <Button
@@ -269,11 +269,11 @@ export function QrModal() {
 
                 {/* Badge Header */}
                 <div className="flex items-center justify-between border-b border-border/80 pb-3">
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-500">
-                    <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <div className="flex items-center gap-1.5 font-mono text-3xs font-semibold uppercase tracking-widest text-success">
+                    <span className="size-1.5 rounded-full bg-success animate-pulse" />
                     DEVOPS & AI DELEGATE
                   </div>
-                  <span className="font-mono text-[10px] text-muted-foreground">PASS #HR-2026</span>
+                  <span className="font-mono text-3xs text-muted-foreground">PASS #HR-2026</span>
                 </div>
 
                 {/* Attendee Profile Section */}
@@ -291,10 +291,10 @@ export function QrModal() {
                     <h3 className="font-heading text-lg font-bold uppercase tracking-tight text-foreground truncate">
                       {data.name}
                     </h3>
-                    <p className="font-mono text-xs font-medium text-emerald-500 truncate">
+                    <p className="font-mono text-xs font-medium text-success truncate">
                       Platform & AI Infrastructure
                     </p>
-                    <p className="font-mono text-[11px] text-muted-foreground truncate">
+                    <p className="font-mono text-2xs text-muted-foreground truncate">
                       {data.location}
                     </p>
                   </div>
@@ -303,11 +303,11 @@ export function QrModal() {
                 {/* Badge Bottom Section with QR */}
                 <div className="mt-5 flex items-end justify-between border-t border-border/80 pt-4">
                   <div className="space-y-1">
-                    <span className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[9px] uppercase text-muted-foreground">
-                      <Sparkles className="size-2.5 text-amber-500" />
+                    <span className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-4xs uppercase text-muted-foreground">
+                      <Sparkles className="size-2.5 text-warning" />
                       Verified Profile
                     </span>
-                    <p className="font-mono text-[10px] text-muted-foreground/90">
+                    <p className="font-mono text-3xs text-muted-foreground/90">
                       links.harshhaareddy.com
                     </p>
                   </div>
@@ -378,7 +378,7 @@ export function QrModal() {
               <div className="flex w-full flex-wrap gap-2 pt-1">
                 <Button variant="outline" className="flex-1 gap-1.5 font-mono text-xs" onClick={copyVCard}>
                   {copiedVCard ? (
-                    <Check className="size-3.5 text-emerald-500" />
+                    <Check className="size-3.5 text-success" />
                   ) : (
                     <Copy className="size-3.5" />
                   )}

@@ -51,7 +51,7 @@ export function DotBanner() {
           {keywords.map((keyword) => (
             <span
               key={keyword}
-              className="flex items-center gap-2.5 font-mono text-[10px] tracking-widest text-muted-foreground uppercase"
+              className="flex items-center gap-2.5 font-mono text-3xs tracking-widest text-muted-foreground uppercase"
             >
               <span className="size-1 bg-foreground/40" aria-hidden />
               {keyword}

@@ -44,7 +44,7 @@ export function TelemetryBadge({ className }: { className?: string }) {
       type="button"
       onClick={() => triggerModal('telemetry')}
       className={cn(
-        'group flex items-center gap-2 border border-border/80 bg-background/60 px-2.5 py-1 text-left font-mono text-[11px] backdrop-blur-md transition-all hover:border-foreground/40 hover:bg-muted/60',
+        'group flex items-center gap-2 border border-border/80 bg-background/60 px-2.5 py-1 text-left font-mono text-2xs backdrop-blur-md transition-all hover:border-foreground/40 hover:bg-muted/60',
         className
       )}
       title="View Edge Telemetry & Systems Status"
@@ -54,16 +54,16 @@ export function TelemetryBadge({ className }: { className?: string }) {
         <span
           className={cn(
             'absolute inline-flex size-full rounded-full opacity-75',
-            status === 'healthy' && 'animate-ping bg-emerald-500',
-            status === 'checking' && 'bg-amber-500',
+            status === 'healthy' && 'animate-ping bg-success',
+            status === 'checking' && 'bg-warning',
             status === 'degraded' && 'bg-rose-500'
           )}
         />
         <span
           className={cn(
             'relative inline-flex size-1.5 rounded-full',
-            status === 'healthy' && 'bg-emerald-500',
-            status === 'checking' && 'bg-amber-500',
+            status === 'healthy' && 'bg-success',
+            status === 'checking' && 'bg-warning',
             status === 'degraded' && 'bg-rose-500'
           )}
         />

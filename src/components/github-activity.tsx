@@ -84,17 +84,17 @@ function StatCell({
       )}
     >
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase">
+        <span className="font-mono text-4xs tracking-[0.14em] text-muted-foreground uppercase">
           {label}
         </span>
-        <Icon className="size-3.5 text-muted-foreground/50 transition-colors group-hover:text-emerald-500" />
+        <Icon className="size-3.5 text-muted-foreground/50 transition-colors group-hover:text-success" />
       </div>
       <div>
         <p className="font-heading text-2xl font-semibold tracking-tight tabular-nums">
           {value}
         </p>
         {hint && (
-          <p className="mt-0.5 font-mono text-[9px] text-muted-foreground/60">
+          <p className="mt-0.5 font-mono text-4xs text-muted-foreground/60">
             {hint}
           </p>
         )}
@@ -155,7 +155,7 @@ export function GitHubActivity({
             href={GITHUB_PROFILE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 font-mono text-2xs font-semibold tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:text-foreground"
           >
             @{GITHUB_USERNAME}
             <ArrowUpRight className="size-3" />
@@ -204,7 +204,7 @@ export function GitHubActivity({
               </div>
 
               <div className="flex min-w-0 flex-col justify-center gap-4 p-4 sm:p-6">
-                <div className="flex items-center justify-between gap-2 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase sm:hidden">
+                <div className="flex items-center justify-between gap-2 font-mono text-4xs tracking-[0.12em] text-muted-foreground uppercase sm:hidden">
                   <span>Full-year activity</span>
                   <span className="inline-flex items-center gap-1 text-signal">
                     <MoveHorizontal aria-hidden className="size-3" />
@@ -236,7 +236,7 @@ export function GitHubActivity({
                   <ContributionGraphFooter className="px-1">
                     <ContributionGraphTotalCount>
                       {({ totalCount, year }) => (
-                        <div className="font-mono text-[10px] tracking-[0.1em] text-muted-foreground uppercase">
+                        <div className="font-mono text-3xs tracking-[0.1em] text-muted-foreground uppercase">
                           {totalCount.toLocaleString('en')} commits & PRs in {year}
                         </div>
                       )}
@@ -246,7 +246,7 @@ export function GitHubActivity({
                   </ContributionGraphFooter>
                 </ContributionGraph>
 
-                <p className="border-t border-border/60 pt-3 font-mono text-[9px] tracking-[0.1em] text-muted-foreground/50 uppercase">
+                <p className="border-t border-border/60 pt-3 font-mono text-4xs tracking-[0.1em] text-muted-foreground/50 uppercase">
                   synced live from github public contributions api
                 </p>
               </div>

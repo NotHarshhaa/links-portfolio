@@ -217,30 +217,30 @@ export default function HomePage() {
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/20 via-transparent to-background/70"
             />
-            <span className="absolute top-2 left-3 hidden font-mono text-[9px] tracking-[0.16em] text-muted-foreground/40 uppercase sm:inline">
+            <span className="absolute top-2 left-3 hidden font-mono text-4xs tracking-[0.16em] text-muted-foreground/40 uppercase sm:inline">
               sys / links-hub
             </span>
-            <span className="absolute top-2 right-3 hidden font-mono text-[9px] tracking-[0.16em] text-muted-foreground/40 uppercase sm:inline">
+            <span className="absolute top-2 right-3 hidden font-mono text-4xs tracking-[0.16em] text-muted-foreground/40 uppercase sm:inline">
               rev 2026.10
             </span>
             <span
               aria-hidden
-              className="font-mono absolute bottom-1.5 left-3 hidden text-[10px] tracking-[0.14em] text-muted-foreground/50 sm:inline"
+              className="font-mono absolute bottom-1.5 left-3 hidden text-3xs tracking-[0.14em] text-muted-foreground/50 sm:inline"
             >
               {'// harshhaa.pipeline'}
             </span>
             <span
               aria-hidden
-              className="font-mono absolute right-3 bottom-1.5 hidden text-[10px] tracking-[0.14em] text-muted-foreground/50 sm:inline"
+              className="font-mono absolute right-3 bottom-1.5 hidden text-3xs tracking-[0.14em] text-muted-foreground/50 sm:inline"
             >
               status: operational
             </span>
             <div className="relative z-10 flex items-center gap-2 px-4 py-1.5 font-mono text-xs text-muted-foreground">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-success" />
               </span>
-              <span className="font-semibold text-foreground tracking-wide uppercase text-[11px]">
+              <span className="font-semibold text-foreground tracking-wide uppercase text-2xs">
                 Platform & AI Infrastructure Hub
               </span>
             </div>
@@ -259,20 +259,20 @@ export default function HomePage() {
                 <div className="min-w-0 space-y-6 p-5 sm:p-7 lg:p-8">
                   <div>
                     <div className="mb-3 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 border border-emerald-500/30 bg-emerald-500/5 px-2 py-1 font-mono text-[9px] tracking-[0.16em] text-emerald-700 uppercase dark:text-emerald-400">
+                      <span className="inline-flex items-center gap-1.5 border border-success/30 bg-success/5 px-2 py-1 font-mono text-4xs tracking-[0.16em] text-success uppercase">
                         <span className="relative flex size-1.5">
-                          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                          <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                          <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                          <span className="relative inline-flex size-1.5 rounded-full bg-success" />
                         </span>
                         available for work
                       </span>
                       {data.availability && (
-                        <span className="inline-flex items-center gap-1.5 border border-border px-2 py-1 font-mono text-[9px] tracking-wide uppercase">
+                        <span className="inline-flex items-center gap-1.5 border border-border px-2 py-1 font-mono text-4xs tracking-wide uppercase">
                           <span className="size-1.5 bg-foreground" aria-hidden />
                           <AnimatedShinyText>{data.availability}</AnimatedShinyText>
                         </span>
                       )}
-                      <span className="font-mono text-[9px] tracking-[0.16em] text-muted-foreground/60 uppercase">
+                      <span className="font-mono text-4xs tracking-[0.16em] text-muted-foreground/60 uppercase">
                         Hyderabad, IN · UTC+5:30
                       </span>
                     </div>
@@ -298,7 +298,7 @@ export default function HomePage() {
                       {SPECIALTIES.map((item) => (
                         <li
                           key={item}
-                          className="border border-border/80 px-2 py-1 font-mono text-[9px] tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
+                          className="border border-border/80 px-2 py-1 font-mono text-4xs tracking-[0.1em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
                         >
                           {item}
                         </li>
@@ -325,7 +325,7 @@ export default function HomePage() {
                         <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                           {stat.value}
                         </p>
-                        <p className="mt-0.5 font-mono text-[9px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
+                        <p className="mt-0.5 font-mono text-4xs leading-snug tracking-[0.1em] text-muted-foreground uppercase">
                           {stat.label}
                         </p>
                       </div>
@@ -334,7 +334,7 @@ export default function HomePage() {
                       <p className="font-heading text-xl font-semibold tracking-tight tabular-nums sm:text-2xl">
                         {githubFollowers?.toLocaleString('en') ?? '—'}
                       </p>
-                      <p className="mt-0.5 font-mono text-[9px] leading-snug tracking-[0.1em] text-muted-foreground uppercase">
+                      <p className="mt-0.5 font-mono text-4xs leading-snug tracking-[0.1em] text-muted-foreground uppercase">
                         GitHub followers
                       </p>
                     </div>
@@ -345,10 +345,10 @@ export default function HomePage() {
                 <div className="relative border-t border-border p-5 sm:p-7 lg:border-t-0 lg:border-l lg:p-6">
                   <div className="sticky top-24 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+                      <span className="font-mono text-3xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
                         Operator Profile
                       </span>
-                      <span className="font-mono text-[9px] tracking-[0.14em] text-muted-foreground/50 uppercase">
+                      <span className="font-mono text-4xs tracking-[0.14em] text-muted-foreground/50 uppercase">
                         live
                       </span>
                     </div>
@@ -365,7 +365,7 @@ export default function HomePage() {
                         href={resume.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between border border-border px-3 py-2.5 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
+                        className="group flex items-center justify-between border border-border px-3 py-2.5 font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase transition-colors hover:border-foreground/40 hover:text-foreground"
                       >
                         <span className="inline-flex items-center gap-2">
                           <FileDown className="size-3.5" />
@@ -383,7 +383,7 @@ export default function HomePage() {
                 <div className="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                   <SearchBar value={searchQuery} onSearch={setSearchQuery} />
                   <div className="flex min-w-0 flex-wrap items-center gap-2 sm:justify-end">
-                    <p className="basis-full font-mono text-[10px] text-muted-foreground tabular-nums sm:basis-auto sm:text-[11px]">
+                    <p className="basis-full font-mono text-3xs text-muted-foreground tabular-nums sm:basis-auto sm:text-2xs">
                       {totalVisible} links · {favorites.length} saved
                     </p>
                     {/* Quick export links button */}
@@ -391,7 +391,7 @@ export default function HomePage() {
                       type="button"
                       onClick={() => exportLinksMarkdown()}
                       title="Export all links as Markdown"
-                      className="border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground inline-flex items-center gap-1"
+                      className="border border-border px-2 py-1 font-mono text-3xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground inline-flex items-center gap-1"
                     >
                       <Download className="size-3" />
                       Export
@@ -400,7 +400,7 @@ export default function HomePage() {
                       type="button"
                       onClick={() => void copyAllLinks()}
                       title="Copy all links to clipboard"
-                      className="border border-border px-2 py-1 font-mono text-[10px] text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground inline-flex items-center gap-1"
+                      className="border border-border px-2 py-1 font-mono text-3xs text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground inline-flex items-center gap-1"
                     >
                       <Copy className="size-3" />
                       Copy all
@@ -410,7 +410,7 @@ export default function HomePage() {
 
                 {/* Quick Tag Pills */}
                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="font-mono text-[10px] uppercase text-muted-foreground/60 mr-1 flex items-center gap-1">
+                  <span className="font-mono text-3xs uppercase text-muted-foreground/60 mr-1 flex items-center gap-1">
                     <Sparkles className="size-2.5 text-signal" /> Quick tags:
                   </span>
                   {QUICK_TAGS.map((tag) => (
@@ -419,7 +419,7 @@ export default function HomePage() {
                       type="button"
                       onClick={() => setSearchQuery(searchQuery === tag ? '' : tag)}
                       className={cn(
-                        'border px-2 py-0.5 font-mono text-[10px] uppercase transition-colors',
+                        'border px-2 py-0.5 font-mono text-3xs uppercase transition-colors',
                         searchQuery.toLowerCase() === tag.toLowerCase()
                           ? 'border-signal bg-signal/10 text-signal font-semibold'
                           : 'border-border/80 text-muted-foreground hover:border-foreground/40 hover:text-foreground'
@@ -432,7 +432,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="font-mono text-[10px] text-muted-foreground/70 underline hover:text-foreground ml-1"
+                      className="font-mono text-3xs text-muted-foreground/70 underline hover:text-foreground ml-1"
                     >
                       clear
                     </button>
@@ -474,7 +474,7 @@ export default function HomePage() {
                         onClick={() => setSortMode('default')}
                         title="Default order"
                         className={cn(
-                          'px-2 py-1 font-mono text-[10px] uppercase transition-colors',
+                          'px-2 py-1 font-mono text-3xs uppercase transition-colors',
                           sortMode === 'default'
                             ? 'bg-muted text-foreground font-semibold'
                             : 'text-muted-foreground hover:text-foreground'
@@ -487,7 +487,7 @@ export default function HomePage() {
                         onClick={() => setSortMode('popular')}
                         title="Sort by Most Visited"
                         className={cn(
-                          'border-l border-border px-2 py-1 font-mono text-[10px] uppercase transition-colors inline-flex items-center gap-1',
+                          'border-l border-border px-2 py-1 font-mono text-3xs uppercase transition-colors inline-flex items-center gap-1',
                           sortMode === 'popular'
                             ? 'bg-muted text-foreground font-semibold'
                             : 'text-muted-foreground hover:text-foreground'
@@ -501,7 +501,7 @@ export default function HomePage() {
                         onClick={() => setSortMode('alpha')}
                         title="Sort Alphabetically (A-Z)"
                         className={cn(
-                          'border-l border-border px-2 py-1 font-mono text-[10px] uppercase transition-colors inline-flex items-center gap-1',
+                          'border-l border-border px-2 py-1 font-mono text-3xs uppercase transition-colors inline-flex items-center gap-1',
                           sortMode === 'alpha'
                             ? 'bg-muted text-foreground font-semibold'
                             : 'text-muted-foreground hover:text-foreground'
@@ -696,7 +696,7 @@ function LinkSection({
       <Frame id={id} className="scroll-mt-28 overflow-visible">
         <FrameHeader label={label}>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+            <span className="font-mono text-2xs text-muted-foreground tabular-nums">
               {items.length}
             </span>
           </div>

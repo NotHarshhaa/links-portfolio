@@ -39,7 +39,7 @@ export function LearningHub() {
     <Reveal>
       <Frame id="learning-hub" className="scroll-mt-24">
         <FrameHeader label="Learning Hub.">
-          <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
+          <span className="font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase tabular-nums">
             {LEARNING_HUB.length} resources · open access
           </span>
         </FrameHeader>
@@ -75,7 +75,7 @@ export function LearningHub() {
                   </span>
                   <span
                     className={cn(
-                      'font-mono text-[9px] tracking-[0.16em] tabular-nums',
+                      'font-mono text-4xs tracking-[0.16em] tabular-nums',
                       featured
                         ? 'text-background/40'
                         : 'text-muted-foreground/40'
@@ -106,7 +106,7 @@ export function LearningHub() {
                   </div>
                   <p
                     className={cn(
-                      'mt-1 text-[11px] leading-relaxed',
+                      'mt-1 text-2xs leading-relaxed',
                       featured ? 'text-background/60' : 'text-muted-foreground'
                     )}
                   >

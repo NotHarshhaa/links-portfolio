@@ -335,7 +335,7 @@ export function TerminalModal() {
             type: 'output',
             content: (
               <div className="space-y-1 font-mono text-xs">
-                <p className="font-semibold text-emerald-600 dark:text-emerald-400">
+                <p className="font-semibold text-success">
                   ● CLUSTER STATUS: 100% OPERATIONAL
                 </p>
                 <p className="text-muted-foreground">Region: Asia-Pacific (Edge Anycast · HYD/BOM/SIN)</p>
@@ -364,7 +364,7 @@ export function TerminalModal() {
                         {linkSlug(l.title)}
                       </span>
                       {' -> '}
-                      <span className="text-[11px] opacity-75">{l.url.replace(/^https?:\/\//, '')}</span>
+                      <span className="text-2xs opacity-75">{l.url.replace(/^https?:\/\//, '')}</span>
                     </div>
                   ))}
                 </div>
@@ -490,7 +490,7 @@ export function TerminalModal() {
               type: 'output',
               content: (
                 <div className="space-y-1 font-mono text-xs">
-                  <p className="font-semibold text-emerald-600 dark:text-emerald-400">HTTP/1.1 200 OK</p>
+                  <p className="font-semibold text-success">HTTP/1.1 200 OK</p>
                   <p className="text-muted-foreground">Content-Type: application/json</p>
                   <pre className="overflow-x-auto border border-border bg-muted/30 p-2 text-foreground">
                     {contactJson}
@@ -775,13 +775,13 @@ export function TerminalModal() {
       >
         <FrameHeader label="Terminal / CLI">
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono text-[10px] text-muted-foreground">
+            <span className="hidden sm:inline font-mono text-3xs text-muted-foreground">
               Press ` or ESC
             </span>
             <button
               type="button"
               onClick={closeModal}
-              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
+              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-2xs font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
               aria-label="Close terminal"
             >
               <X className="size-3.5" />
@@ -805,7 +805,7 @@ export function TerminalModal() {
                   line.type === 'input' && 'text-foreground font-bold',
                   line.type === 'system' && 'text-muted-foreground',
                   line.type === 'error' && 'text-destructive font-medium',
-                  line.type === 'success' && 'text-emerald-600 dark:text-emerald-400 font-medium',
+                  line.type === 'success' && 'text-success font-medium',
                   line.type === 'output' && 'text-foreground'
                 )}
               >
@@ -816,7 +816,7 @@ export function TerminalModal() {
 
           {/* Quick Command Chips */}
           <div className="relative z-10 mt-3 flex flex-wrap items-center gap-1.5 border-t border-border pt-3">
-            <span className="font-mono text-[10px] text-muted-foreground uppercase">
+            <span className="font-mono text-3xs text-muted-foreground uppercase">
               Quick:
             </span>
             {QUICK_COMMANDS.map((cmd) => (
@@ -825,7 +825,7 @@ export function TerminalModal() {
                 type="button"
                 onClick={() => executeCommand(cmd)}
                 className={cn(
-                  'border px-2 py-0.5 font-mono text-[11px] transition-all active:scale-95',
+                  'border px-2 py-0.5 font-mono text-2xs transition-all active:scale-95',
                   cmd === 'exit'
                     ? 'border-border bg-muted/40 text-muted-foreground hover:border-destructive hover:text-destructive'
                     : 'border-border bg-muted/20 text-muted-foreground hover:border-foreground hover:text-foreground'

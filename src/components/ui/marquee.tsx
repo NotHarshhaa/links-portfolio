@@ -61,12 +61,12 @@ export function MarqueeChip({ children, index, className }: MarqueeChipProps) {
   return (
     <span
       className={cn(
-        'group/chip inline-flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-[11px] whitespace-nowrap text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground',
+        'group/chip inline-flex items-center gap-2 border border-border bg-background px-3 py-1.5 font-mono text-2xs whitespace-nowrap text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground',
         className
       )}
     >
       {typeof index === 'number' && (
-        <span className="text-[9px] tracking-wider text-muted-foreground/50 tabular-nums transition-colors group-hover/chip:text-signal">
+        <span className="text-4xs tracking-wider text-muted-foreground/50 tabular-nums transition-colors group-hover/chip:text-signal">
           {String(index + 1).padStart(2, '0')}
         </span>
       )}

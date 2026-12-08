@@ -110,13 +110,13 @@ export function TelemetryModal() {
       >
         <FrameHeader label="Edge Telemetry / Service Monitor">
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline font-mono text-[10px] text-muted-foreground">
+            <span className="hidden sm:inline font-mono text-3xs text-muted-foreground">
               ESC
             </span>
             <button
               type="button"
               onClick={closeModal}
-              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-[11px] font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
+              className="flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-2xs font-bold text-foreground transition-colors hover:bg-muted active:scale-95 touch-manipulation"
               aria-label="Close telemetry monitor"
             >
               <X className="size-3.5" />
@@ -133,11 +133,11 @@ export function TelemetryModal() {
                 {hasDown ? (
                   <span className="relative inline-flex size-3 rounded-full bg-rose-500" />
                 ) : hasDegraded ? (
-                  <span className="relative inline-flex size-3 rounded-full bg-amber-500" />
+                  <span className="relative inline-flex size-3 rounded-full bg-warning" />
                 ) : (
                   <>
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                    <span className="relative inline-flex size-3 rounded-full bg-emerald-500" />
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75" />
+                    <span className="relative inline-flex size-3 rounded-full bg-success" />
                   </>
                 )}
               </span>
@@ -151,7 +151,7 @@ export function TelemetryModal() {
                 </h3>
                 <p className="font-mono text-xs text-muted-foreground">
                   Edge Region: <span className="text-foreground font-medium">{edgeData.region}</span> · RTT Latency:{' '}
-                  <span className="text-emerald-500 font-semibold tabular-nums">
+                  <span className="text-success font-semibold tabular-nums">
                     {edgeData.localLatency !== null ? `${edgeData.localLatency}ms` : 'calculating...'}
                   </span>
                 </p>
@@ -173,10 +173,10 @@ export function TelemetryModal() {
           {/* Subdomains Grid */}
           <div>
             <div className="mb-2.5 flex items-center justify-between">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="font-mono text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Cluster Health & Endpoints
               </span>
-              <span className="font-mono text-[10px] text-muted-foreground">
+              <span className="font-mono text-3xs text-muted-foreground">
                 {operationalCount} / {services.length} ACTIVE
               </span>
             </div>
@@ -190,15 +190,15 @@ export function TelemetryModal() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="font-medium text-foreground truncate">{svc.name}</span>
-                      <span className="hidden font-mono text-[10px] text-muted-foreground sm:inline truncate">
+                      <span className="hidden font-mono text-3xs text-muted-foreground sm:inline truncate">
                         ({svc.url.replace(/^https?:\/\//, '')})
                       </span>
                     </div>
-                    <p className="font-mono text-[11px] text-muted-foreground">{svc.role}</p>
+                    <p className="font-mono text-2xs text-muted-foreground">{svc.role}</p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <span className="font-mono text-2xs tabular-nums text-muted-foreground">
                       {svc.latency !== null
                         ? `${svc.latency}ms`
                         : svc.status === 'down'
@@ -207,11 +207,11 @@ export function TelemetryModal() {
                     </span>
                     <span
                       className={cn(
-                        'inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[10px] font-medium uppercase',
+                        'inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-3xs font-medium uppercase',
                         svc.status === 'down' && 'border-rose-500/30 bg-rose-500/10 text-rose-500',
-                        svc.status === 'degraded' && 'border-amber-500/30 bg-amber-500/10 text-amber-500',
-                        svc.status === 'checking' && 'border-amber-500/30 bg-amber-500/10 text-amber-500',
-                        svc.status === 'operational' && 'border-emerald-500/30 bg-emerald-500/10 text-emerald-500'
+                        svc.status === 'degraded' && 'border-amber-500/30 bg-warning/10 text-warning',
+                        svc.status === 'checking' && 'border-amber-500/30 bg-warning/10 text-warning',
+                        svc.status === 'operational' && 'border-success/30 bg-success/10 text-success'
                       )}
                     >
                       {svc.status === 'down' ? (
@@ -247,7 +247,7 @@ export function TelemetryModal() {
             <div className="border border-border/80 p-2.5">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Wifi className="size-3.5" />
-                <span className="font-mono text-[10px] uppercase">Protocol</span>
+                <span className="font-mono text-3xs uppercase">Protocol</span>
               </div>
               <p className="mt-1 font-mono text-xs font-semibold">HTTP/3 · TLS 1.3</p>
             </div>
@@ -255,7 +255,7 @@ export function TelemetryModal() {
             <div className="border border-border/80 p-2.5">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Server className="size-3.5" />
-                <span className="font-mono text-[10px] uppercase">Runtime</span>
+                <span className="font-mono text-3xs uppercase">Runtime</span>
               </div>
               <p className="mt-1 font-mono text-xs font-semibold">Next.js Edge / SWC</p>
             </div>
@@ -263,7 +263,7 @@ export function TelemetryModal() {
             <div className="border border-border/80 p-2.5">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <ShieldCheck className="size-3.5" />
-                <span className="font-mono text-[10px] uppercase">Security</span>
+                <span className="font-mono text-3xs uppercase">Security</span>
               </div>
               <p className="mt-1 font-mono text-xs font-semibold">CSP · HSTS · DDoS</p>
             </div>
@@ -271,14 +271,14 @@ export function TelemetryModal() {
             <div className="border border-border/80 p-2.5">
               <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Server className="size-3.5" />
-                <span className="font-mono text-[10px] uppercase">CDN Routing</span>
+                <span className="font-mono text-3xs uppercase">CDN Routing</span>
               </div>
               <p className="mt-1 font-mono text-xs font-semibold">Anycast 300+ PoPs</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between border-t border-border pt-4">
-            <p className="font-mono text-[11px] text-muted-foreground">
+            <p className="font-mono text-2xs text-muted-foreground">
               Node ID: <span className="text-foreground">hr-edge-node-01</span>
             </p>
             <div className="flex items-center gap-2">

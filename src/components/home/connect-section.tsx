@@ -17,7 +17,7 @@ export function ConnectSection() {
     <Reveal>
       <Frame id="connect-network" className="scroll-mt-24">
         <FrameHeader label="Network.">
-          <span className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase">
+          <span className="font-mono text-3xs tracking-[0.14em] text-muted-foreground uppercase">
             verified channels
           </span>
         </FrameHeader>
@@ -45,7 +45,7 @@ export function ConnectSection() {
                   <p className="text-sm font-medium transition-colors group-hover:text-signal">
                     {link.title}
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
+                  <p className="mt-0.5 text-2xs leading-relaxed text-muted-foreground">
                     {LINK_DESCRIPTIONS[link.title] ?? link.description ?? 'Open profile'}
                   </p>
                 </div>

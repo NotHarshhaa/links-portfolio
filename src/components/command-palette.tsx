@@ -197,7 +197,7 @@ export function CommandPalette() {
           <button
             type="button"
             onClick={closeModal}
-            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-3xs text-muted-foreground transition-colors hover:text-foreground"
             aria-label="Close command palette"
           >
             <X className="size-3 sm:hidden" />
@@ -259,7 +259,7 @@ export function CommandPalette() {
                           <span className="block truncate text-sm font-medium">
                             {item.title}
                           </span>
-                          <span className="mt-0.5 block truncate font-mono text-[11px] text-muted-foreground">
+                          <span className="mt-0.5 block truncate font-mono text-2xs text-muted-foreground">
                             {item.categoryLabel}
                             {item.url ? ` · ${item.url.replace(/^https?:\/\//, '')}` : item.description ? ` · ${item.description}` : ''}
                           </span>

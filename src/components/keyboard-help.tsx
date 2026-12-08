@@ -57,7 +57,7 @@ export function KeyboardHelp() {
           <button
             type="button"
             onClick={closeModal}
-            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex items-center gap-1 border border-border px-1.5 py-0.5 font-mono text-3xs text-muted-foreground transition-colors hover:text-foreground"
             aria-label="Close shortcuts"
           >
             <X className="size-3 sm:hidden" />
@@ -76,7 +76,7 @@ export function KeyboardHelp() {
                 }
               >
                 <span className="text-sm">{item.action}</span>
-                <kbd className="border border-border px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                <kbd className="border border-border px-1.5 py-0.5 font-mono text-2xs text-muted-foreground">
                   {item.keys}
                 </kbd>
               </li>
