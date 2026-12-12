@@ -1,6 +1,6 @@
 # 🌐 Harshhaa Vardhan Reddy - DevOps Engineer Links Portfolio
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)  ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)  ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)  ![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)  ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)  ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
 A modern, beautifully designed web application to showcase social media profiles and professional networks, making it easy for others to connect online.
 
@@ -12,44 +12,12 @@ A modern, beautifully designed web application to showcase social media profiles
 
 ## ✨ Features
 
-### 🎨 Modern UI/UX
-- **Glass Morphism Design** - Beautiful frosted glass effects with backdrop blur
-- **Gradient Backgrounds** - Dynamic gradient overlays and decorative elements
-- **Smooth Animations** - Powered by Framer Motion for delightful micro-interactions
-- **Dark/Light Theme** - System-aware theme switching with manual toggle
-- **Responsive Design** - Fully optimized for mobile, tablet, and desktop
-
-### 🔍 Search & Navigation
-- **Quick Search** - Filter links instantly with keyboard shortcut (`Ctrl/Cmd + K`)
-- **Categorized Sections** - Links organized into Featured, Personal Network, and Professional Network
-- **Smooth Scrolling** - Seamless navigation between sections
-
-### 📱 Mobile-First Experience
-- **Touch-Optimized** - All buttons and interactions work perfectly on touch devices
-- **Compact Layout** - Optimized spacing and sizing for mobile screens
-- **Native Share** - Uses Web Share API on supported devices
-
-### 🔗 Link Management
-- **Copy to Clipboard** - One-click copy with visual feedback and toast notifications
-- **Share Links** - Native sharing on mobile, clipboard fallback on desktop
-- **Click Tracking** - Local storage based analytics for link interactions
-- **External Link Indicators** - Clear visual cues for outbound links
-
-### ⚡ Performance
-- **Lazy Loading** - Components load as you scroll using Intersection Observer
-- **Optimized Bundle** - Code splitting and tree shaking for fast load times
-- **Static Generation** - Pre-rendered pages for instant loading
-- **Core Web Vitals** - Performance monitoring built-in
-
-### ♿ Accessibility
-- **Keyboard Navigation** - Full keyboard support for all interactions
-- **Focus Indicators** - Clear focus states for screen reader users
-- **ARIA Labels** - Proper semantic markup and accessibility attributes
-- **Reduced Motion** - Respects user's motion preferences
-
-### 🛡️ Error Handling
-- **Error Boundaries** - Graceful error recovery with styled fallback UI
-- **Loading States** - Skeleton loaders and loading indicators
+- **Links first** - Personal links up front, everything else in a grouped directory
+- **Search and filters** - Find a link by name, description, or address (press `/` to search)
+- **Light and dark themes** - Follows the system setting, with a manual toggle
+- **Responsive** - Two columns on desktop, one on mobile
+- **Accessible** - Keyboard navigation, visible focus, and reduced-motion support
+- **Optional click counts** - Stored through `/api/track` when a KV store is configured
 
 ---
 
@@ -60,10 +28,7 @@ A modern, beautifully designed web application to showcase social media profiles
 | **Next.js 14** | React framework with App Router |
 | **TypeScript** | Type-safe development |
 | **Tailwind CSS** | Utility-first styling |
-| **Framer Motion** | Animations and transitions |
-| **Radix UI** | Accessible UI primitives |
 | **Lucide React** | Beautiful icons |
-| **Sonner** | Toast notifications |
 | **next-themes** | Theme management |
 
 ---
@@ -111,24 +76,16 @@ npm start
 ```
 src/
 ├── app/
-│   ├── layout.tsx      # Root layout with providers
-│   ├── page.tsx        # Main page component
-│   └── globals.css     # Global styles
+│   ├── api/                  # Optional click counts
+│   ├── layout.tsx            # Root layout and theme
+│   ├── page.tsx              # Home page
+│   └── globals.css           # Colors and base styles
 ├── components/
-│   ├── header.tsx      # Navigation header
-│   ├── footer.tsx      # Site footer
-│   ├── card-link.tsx   # Link card component
-│   ├── search-bar.tsx  # Search functionality
-│   ├── share-link.tsx  # Share button component
-│   └── ...             # Other UI components
-├── hooks/
-│   ├── use-link-tracker.ts    # Link click tracking
-│   └── use-keyboard-navigation.ts
-├── lib/
-│   ├── utils.ts        # Utility functions
-│   └── scroll-utils.ts # Smooth scroll helpers
+│   ├── profile.tsx           # Photo, name, personal links
+│   ├── link-directory.tsx    # Search, filters, link cards
+│   └── page-actions.tsx      # Share and theme buttons
 └── data/
-    └── index.ts        # Links data configuration
+    └── links.ts              # All links
 ```
 
 ---
@@ -137,19 +94,14 @@ src/
 
 ### Adding/Editing Links
 
-Edit the `src/data/index.ts` file to customize your links:
+Edit `src/data/links.ts`. `CONTACTS` and `SOCIALS` appear beside your profile, and `SECTIONS` fills the directory:
 
 ```typescript
-export const links = {
-  featured: [
-    {
-      title: 'Your Link Title',
-      url: 'https://your-link.com',
-      icon: YourIcon,
-      description: 'Optional description'
-    }
-  ],
-  // ... more categories
+{
+  title: 'Your Link Title',
+  url: 'https://your-link.com',
+  icon: IconWorld,
+  description: 'Optional description'
 }
 ```
 

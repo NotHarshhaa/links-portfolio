@@ -1,19 +1,10 @@
 'use client'
 
 import React from 'react'
-import { Geist_Mono, Instrument_Sans, Space_Grotesk } from 'next/font/google'
+import { Instrument_Sans, Space_Grotesk } from 'next/font/google'
 import { Head } from '@/components/head'
 import { ThemeProvider } from '@/components/theme-provider'
-import { Toaster } from '@/components/ui/sonner'
-import { TooltipProvider } from '@/components/ui/tooltip'
-import { Header } from '@/components/header'
-import { Footer } from '@/components/footer'
 import { ErrorBoundary } from '@/components/error-boundary'
-import { CommandPalette } from '@/components/command-palette'
-import { KeyboardHelp } from '@/components/keyboard-help'
-import { QrModal } from '@/components/qr-modal'
-import { TelemetryModal } from '@/components/telemetry-modal'
-import { TerminalModal } from '@/components/terminal-modal'
 import { cn } from '@/lib/utils'
 import './globals.css'
 
@@ -28,12 +19,6 @@ const spaceGrotesk = Space_Grotesk({
   display: 'swap'
 })
 
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
-  display: 'swap'
-})
-
 export default function RootLayout({
   children
 }: {
@@ -43,10 +28,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        'min-h-screen font-sans antialiased',
+        'font-sans',
         instrumentSans.variable,
-        spaceGrotesk.variable,
-        geistMono.variable
+        spaceGrotesk.variable
       )}
       suppressHydrationWarning
     >
@@ -59,7 +43,7 @@ export default function RootLayout({
             'Platform Engineer, AI Infrastructure, DevOps, Cloud, Kubernetes, MLOps, Hyderabad'
         }}
       />
-      <body className="flex min-h-screen min-w-0 flex-col font-sans antialiased">
+      <body className="min-h-screen">
         <ErrorBoundary>
           <ThemeProvider
             attribute="class"
@@ -67,19 +51,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <TooltipProvider>
-              <Header />
-              <main id="main-content" className="min-w-0 flex-grow" tabIndex={-1}>
-                {children}
-              </main>
-              <Footer />
-              <CommandPalette />
-              <KeyboardHelp />
-              <QrModal />
-              <TelemetryModal />
-              <TerminalModal />
-            </TooltipProvider>
-            <Toaster position="bottom-right" />
+            {children}
           </ThemeProvider>
         </ErrorBoundary>
       </body>
