@@ -53,11 +53,11 @@ export function LinkDirectory() {
 
   return (
     <div ref={rootRef} className="min-w-0">
-      <div className="sticky top-0 z-10 -mx-4 bg-background px-4 pt-4 pb-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pt-12">
+      <div className="sticky top-0 z-10 -mx-3 bg-background px-3 pt-3 pb-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 lg:pt-4">
         <div className="relative">
           <Search
             aria-hidden
-            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground"
           />
           <input
             ref={inputRef}
@@ -71,7 +71,7 @@ export function LinkDirectory() {
             onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
             placeholder="Search links"
             aria-label="Search links"
-            className="h-13 w-full rounded-2xl border border-input bg-card pr-13 pl-12 text-base placeholder:text-muted-foreground"
+            className="h-14 w-full rounded-full border border-input bg-background pr-14 pl-13 text-lg placeholder:text-muted-foreground"
           />
           {query && (
             <button
@@ -81,7 +81,7 @@ export function LinkDirectory() {
                 inputRef.current?.focus()
               }}
               aria-label="Clear search"
-              className="absolute top-1 right-1 flex size-11 items-center justify-center rounded-xl text-muted-foreground hover:text-foreground"
+              className="absolute top-1.5 right-1.5 flex size-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
             >
               <X className="size-4" />
             </button>
@@ -91,7 +91,7 @@ export function LinkDirectory() {
         <div
           role="group"
           aria-label="Filter by category"
-          className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0.5"
+          className="no-scrollbar -mx-3 mt-3 flex gap-2 overflow-x-auto px-3 py-1 sm:mx-0 sm:px-0.5"
         >
           {FILTERS.map(({ id, label }) => (
             <button
@@ -106,8 +106,8 @@ export function LinkDirectory() {
               className={cn(
                 'h-10 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors',
                 filter === id
-                  ? 'border-foreground bg-foreground text-background'
-                  : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground'
+                  ? 'border-transparent bg-primary text-primary-foreground'
+                  : 'border-transparent bg-muted text-foreground hover:bg-border'
               )}
             >
               {label}
@@ -116,15 +116,15 @@ export function LinkDirectory() {
         </div>
       </div>
 
-      <div className="space-y-10 pt-5 pb-16">
+      <div className="space-y-14 pt-8 pb-16">
         {sections.map(({ id, label, links }) => (
           <section key={id} aria-labelledby={id}>
-            <h2 id={id} className="mb-3 text-lg font-semibold">
+            <h2 id={id} className="mb-4 text-2xl font-semibold sm:text-3xl">
               {label}
             </h2>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid gap-x-10 sm:grid-cols-2">
               {links.map((link) => (
-                <LinkCard key={link.url} {...link} />
+                <LinkRow key={link.url} {...link} />
               ))}
             </ul>
           </section>
@@ -147,26 +147,26 @@ export function LinkDirectory() {
   )
 }
 
-function LinkCard({ title, url, icon: Icon, description }: LinkItem) {
+function LinkRow({ title, url, icon: Icon, description }: LinkItem) {
   return (
-    <li>
+    <li className="border-t border-border">
       <TrackedLink
         href={url}
         linkTitle={title}
-        className="group flex h-full items-start gap-3.5 rounded-2xl border border-border bg-card p-4 transition-colors hover:border-signal"
+        className="group flex h-full items-start gap-4 py-4"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-signal/10 text-signal">
-          <Icon className="size-5" />
-        </span>
+        <Icon className="mt-0.5 size-5.5 shrink-0 text-signal" />
         <span className="min-w-0 flex-1">
-          <span className="block leading-snug font-medium text-pretty">{title}</span>
-          <span className="mt-1 block text-sm leading-snug text-muted-foreground [overflow-wrap:anywhere]">
+          <span className="block text-lg leading-snug font-medium text-pretty group-hover:text-signal group-hover:underline group-hover:underline-offset-4">
+            {title}
+          </span>
+          <span className="mt-1 block leading-snug text-muted-foreground [overflow-wrap:anywhere]">
             {description ?? hostname(url)}
           </span>
         </span>
         <ArrowUpRight
           aria-hidden
-          className="mt-0.5 size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
+          className="mt-1 size-4.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
         />
       </TrackedLink>
     </li>

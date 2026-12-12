@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Instrument_Sans, Space_Grotesk } from 'next/font/google'
+import { Instrument_Sans, Funnel_Display } from 'next/font/google'
 import { Head } from '@/components/head'
 import { ThemeProvider } from '@/components/theme-provider'
 import { ErrorBoundary } from '@/components/error-boundary'
@@ -13,9 +13,9 @@ const instrumentSans = Instrument_Sans({
   variable: '--font-instrument-sans'
 })
 
-const spaceGrotesk = Space_Grotesk({
+const funnelDisplay = Funnel_Display({
   subsets: ['latin'],
-  variable: '--font-space-grotesk',
+  variable: '--font-funnel-display',
   display: 'swap'
 })
 
@@ -30,7 +30,7 @@ export default function RootLayout({
       className={cn(
         'font-sans',
         instrumentSans.variable,
-        spaceGrotesk.variable
+        funnelDisplay.variable
       )}
       suppressHydrationWarning
     >
