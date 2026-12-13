@@ -62,11 +62,10 @@ export function LinkDirectory() {
   return (
     <div ref={rootRef} className="min-w-0">
       <div className="sticky top-0 z-10 -mx-3 bg-background px-3 pt-3 pb-3 sm:-mx-4 sm:px-4 lg:mx-0 lg:px-0 lg:pt-4">
-        <div className="relative">
-          <Search
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2 text-muted-foreground"
-          />
+        <div className="search-bar">
+          <span aria-hidden>
+            <Search />
+          </span>
           <input
             ref={inputRef}
             type="text"
@@ -79,7 +78,6 @@ export function LinkDirectory() {
             onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
             placeholder="Search links"
             aria-label="Search links"
-            className="h-14 w-full rounded-full bg-card pr-14 pl-13 text-lg placeholder:text-muted-foreground"
           />
           {query && (
             <button
@@ -89,9 +87,8 @@ export function LinkDirectory() {
                 inputRef.current?.focus()
               }}
               aria-label="Clear search"
-              className="absolute top-1.5 right-1.5 flex size-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
             >
-              <X className="size-4" />
+              <X className="size-5" />
             </button>
           )}
         </div>

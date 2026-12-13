@@ -39,16 +39,18 @@ export function PageActions() {
       <button type="button" onClick={share} aria-label="Share this page" title="Share" className={buttonClass}>
         {copied ? <Check className="size-4 text-signal" /> : <Share2 className="size-4" />}
       </button>
-      {/* Icons swap through the `dark` class, which avoids a hydration mismatch. */}
+      {/* The `dark` class moves the switch, which avoids a hydration mismatch. */}
       <button
         type="button"
         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
         aria-label="Toggle theme"
         title="Toggle theme"
-        className={buttonClass}
+        className="theme-switch my-1.5"
       >
-        <Moon className="size-4 dark:hidden" />
-        <Sun className="hidden size-4 dark:block" />
+        <span>
+          <Sun className="dark:hidden" />
+          <Moon className="hidden dark:block" />
+        </span>
       </button>
     </div>
   )
