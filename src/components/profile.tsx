@@ -7,48 +7,44 @@ import { CONTACTS, PROFILE, SOCIALS } from '@/data/links'
 export function Profile() {
   return (
     <aside className="panel no-scrollbar relative flex flex-col overflow-hidden rounded-3xl lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:overflow-y-auto">
-      {/* The portrait's teal backdrop fades into the panel: sideways on phones, downwards on desktop */}
-      <Image
-        src={PROFILE.avatar}
-        alt=""
-        width={704}
-        height={704}
-        priority
-        sizes="(min-width: 1024px) 352px, 60vw"
-        className="absolute top-0 right-0 h-64 w-3/5 max-w-72 object-cover object-top mask-l-from-60% mask-b-from-70% lg:relative lg:h-auto lg:min-h-44 lg:w-full lg:max-w-none lg:flex-1 lg:mask-l-from-100% lg:mask-b-from-60%"
-      />
-      <div className="absolute top-4 left-4 z-10 lg:right-4 lg:left-auto">
+      <div className="relative flex items-center gap-5 p-5 pb-0 sm:p-6 sm:pb-0 tall:min-h-0 tall:flex-1 tall:flex-col tall:items-stretch">
+        <div className="relative size-36 shrink-0 sm:size-44 tall:mr-13 tall:size-auto tall:min-h-36 tall:flex-1">
+          <Image
+            src={PROFILE.avatar}
+            alt=""
+            fill
+            priority
+            sizes="(min-width: 1024px) 304px, 176px"
+            className="shape-cookie object-contain"
+          />
+        </div>
+        <div className="min-w-0 max-tall:pt-12">
+          <h1 className="text-3xl leading-[1.05] font-semibold sm:text-4xl">{PROFILE.name}</h1>
+          <p className="mt-2 text-muted-foreground">{PROFILE.role}</p>
+        </div>
+      </div>
+      <div className="absolute top-4 right-4 z-10">
         <PageActions />
       </div>
 
-      <div className="relative flex min-h-68 flex-col justify-end p-5 pb-0 sm:p-6 sm:pb-0 lg:-mt-14 lg:min-h-0">
-        <h1 className="max-w-[9ch] text-4xl leading-[1.02] font-semibold lg:max-w-none">
-          {PROFILE.name}
-        </h1>
-        <p className="mt-2.5 max-w-[24ch] text-muted-foreground lg:max-w-none">{PROFILE.role}</p>
-      </div>
-
       <div className="p-5 sm:p-6">
-        <ul className="grid gap-x-6 border-t border-border max-lg:grid-cols-2">
+        <ul className="group-list max-lg:grid-cols-2">
           {CONTACTS.map(({ title, url, icon: Icon }) => (
-            <li key={url} className="border-b border-border">
+            <li key={url} className="max-lg:last:odd:col-span-2">
               <TrackedLink
                 href={url}
                 linkTitle={title}
-                className="group flex min-h-12 items-center gap-3 text-lg font-medium hover:text-signal"
+                className="state-layer flex min-h-13 items-center gap-3 px-4 font-medium"
               >
                 <Icon className="size-5 text-signal" />
                 {title}
-                <ArrowUpRight
-                  aria-hidden
-                  className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
-                />
+                <ArrowUpRight aria-hidden className="ml-auto size-4 text-muted-foreground" />
               </TrackedLink>
             </li>
           ))}
         </ul>
 
-        <ul className="mt-5 flex justify-between gap-2">
+        <ul className="mt-4 flex justify-between gap-2">
           {SOCIALS.map(({ title, url, icon: Icon }) => (
             <li key={url}>
               <TrackedLink
@@ -56,7 +52,7 @@ export function Profile() {
                 linkTitle={title}
                 aria-label={title}
                 title={title}
-                className="flex size-12 items-center justify-center rounded-full bg-card transition-colors hover:bg-signal hover:text-signal-foreground"
+                className="flex size-12 items-center justify-center rounded-3xl bg-tonal text-tonal-foreground transition-[background-color,color,border-radius] duration-200 hover:rounded-2xl hover:bg-signal hover:text-signal-foreground active:rounded-xl"
               >
                 <Icon className="size-5" />
               </TrackedLink>

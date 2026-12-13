@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes'
 import { PROFILE } from '@/data/links'
 
 const buttonClass =
-  'flex size-11 items-center justify-center rounded-full bg-background/80 text-foreground transition-colors hover:bg-background'
+  'flex size-11 items-center justify-center rounded-full bg-tonal text-tonal-foreground transition-[background-color,border-radius] duration-200 hover:bg-card active:rounded-xl'
 
 export function PageActions() {
   const { resolvedTheme, setTheme } = useTheme()
@@ -32,8 +32,8 @@ export function PageActions() {
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span role="status" className="rounded-full bg-background/80 px-3 py-1 text-sm empty:hidden max-lg:order-last">
+    <div className="flex items-center gap-2 tall:flex-col tall:items-end">
+      <span role="status" className="rounded-full bg-background/80 px-3 py-1 text-sm empty:hidden">
         {copied ? 'Link copied' : ''}
       </span>
       <button type="button" onClick={share} aria-label="Share this page" title="Share" className={buttonClass}>

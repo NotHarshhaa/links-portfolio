@@ -9,6 +9,14 @@ import type { LinkItem } from '@/types'
 
 const FILTERS = [{ id: 'all', label: 'All' }, ...SECTIONS]
 
+/** Each section takes its icon colour from a different container role */
+const TONES: Record<string, string> = {
+  community: 'bg-primary-container text-primary-container-foreground',
+  tools: 'bg-tertiary-container text-tertiary-container-foreground',
+  learning: 'bg-tonal text-tonal-foreground',
+  guides: 'bg-primary text-primary-foreground'
+}
+
 const hostname = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
 
 export function LinkDirectory() {
@@ -71,7 +79,7 @@ export function LinkDirectory() {
             onKeyDown={(event) => event.key === 'Escape' && setQuery('')}
             placeholder="Search links"
             aria-label="Search links"
-            className="h-14 w-full rounded-full border border-input bg-background pr-14 pl-13 text-lg placeholder:text-muted-foreground"
+            className="h-14 w-full rounded-full bg-card pr-14 pl-13 text-lg placeholder:text-muted-foreground"
           />
           {query && (
             <button
@@ -104,10 +112,10 @@ export function LinkDirectory() {
                 event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' })
               }}
               className={cn(
-                'h-10 shrink-0 rounded-full border px-4 text-sm font-medium transition-colors',
+                'h-10 shrink-0 border px-4 text-sm font-medium transition-[background-color,border-radius] duration-200',
                 filter === id
-                  ? 'border-transparent bg-primary text-primary-foreground'
-                  : 'border-transparent bg-muted text-foreground hover:bg-border'
+                  ? 'rounded-[1.25rem] border-transparent bg-primary text-primary-foreground'
+                  : 'rounded-xl border-transparent bg-tonal text-tonal-foreground hover:bg-tonal/70'
               )}
             >
               {label}
@@ -116,22 +124,22 @@ export function LinkDirectory() {
         </div>
       </div>
 
-      <div className="space-y-14 pt-8 pb-16">
+      <div className="space-y-10 pt-6 pb-16">
         {sections.map(({ id, label, links }) => (
           <section key={id} aria-labelledby={id}>
-            <h2 id={id} className="mb-4 text-2xl font-semibold sm:text-3xl">
+            <h2 id={id} className="mb-3 px-2 text-2xl font-semibold sm:text-3xl">
               {label}
             </h2>
-            <ul className="grid gap-x-10 sm:grid-cols-2">
+            <ul className="group-list sm:grid-cols-2">
               {links.map((link) => (
-                <LinkRow key={link.url} {...link} />
+                <LinkRow key={link.url} tone={TONES[id]} {...link} />
               ))}
             </ul>
           </section>
         ))}
 
         {sections.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-border px-6 py-14 text-center">
+          <div className="rounded-2xl bg-card px-6 py-14 text-center">
             <p className="font-medium">No links match “{query.trim()}”</p>
             <button
               type="button"
@@ -147,27 +155,33 @@ export function LinkDirectory() {
   )
 }
 
-function LinkRow({ title, url, icon: Icon, description }: LinkItem) {
+function LinkRow({
+  title,
+  url,
+  icon: Icon,
+  description,
+  tone = 'bg-tonal text-tonal-foreground'
+}: LinkItem & { tone?: string }) {
   return (
-    <li className="border-t border-border">
+    <li className="sm:last:odd:col-span-2">
       <TrackedLink
         href={url}
         linkTitle={title}
-        className="group flex h-full items-start gap-4 py-4"
+        className="state-layer flex h-full items-center gap-4 px-4 py-4 sm:px-5"
       >
-        <Icon className="mt-0.5 size-5.5 shrink-0 text-signal" />
+        <span
+          aria-hidden
+          className={cn('flex size-11 shrink-0 items-center justify-center rounded-full', tone)}
+        >
+          <Icon className="size-5.5" />
+        </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-lg leading-snug font-medium text-pretty group-hover:text-signal group-hover:underline group-hover:underline-offset-4">
-            {title}
-          </span>
-          <span className="mt-1 block leading-snug text-muted-foreground [overflow-wrap:anywhere]">
+          <span className="block text-lg leading-snug font-medium text-pretty">{title}</span>
+          <span className="mt-0.5 block leading-snug text-muted-foreground [overflow-wrap:anywhere]">
             {description ?? hostname(url)}
           </span>
         </span>
-        <ArrowUpRight
-          aria-hidden
-          className="mt-1 size-4.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-signal"
-        />
+        <ArrowUpRight aria-hidden className="size-4.5 shrink-0 text-muted-foreground" />
       </TrackedLink>
     </li>
   )
