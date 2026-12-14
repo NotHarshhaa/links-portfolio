@@ -6,7 +6,7 @@ export function Head({ metadata }: { metadata: Metadata }) {
   const title = metadata.title?.toString() || 'H A R S H H A A'
   const description =
     metadata.description?.toString() ||
-    'DevOps Engineer • Passionate DevOps Engineer on a mission to automate everything and scale cloud infrastructures efficiently. • Loves to build and break things. Always learning and sharing knowledge. • Open to new opportunities and challenges. • Based in Hyderabad, India 🌏'
+    'AI Engineer • Building tool-enabled AI agents, secure MCP platforms, production RAG, and MLOps tooling on AWS and Kubernetes. • Based in Hyderabad, India'
   const keywords = Array.isArray(metadata.keywords)
     ? metadata.keywords.join(', ')
     : metadata.keywords?.toString()

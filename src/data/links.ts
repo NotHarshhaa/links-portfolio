@@ -33,7 +33,7 @@ import type { LinkItem, LinkSection } from '@/types'
 
 export const PROFILE = {
   name: 'Harshhaa Vardhan Reddy',
-  role: 'Platform engineer in Hyderabad, India',
+  role: 'AI Engineer in Hyderabad, India',
   avatar: '/assets/avatar.png',
   siteUrl: 'https://links.harshhaareddy.com'
 }

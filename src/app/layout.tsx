@@ -33,9 +33,9 @@ export default function RootLayout({
         metadata={{
           title: 'Links | Harshhaa',
           description:
-            'Platform Engineer links — portfolio, resume, socials, communities, and DevOps/Cloud resources.',
+            'AI Engineer links — portfolio, resume, socials, communities, and GenAI, MLOps & Cloud resources.',
           keywords:
-            'Platform Engineer, AI Infrastructure, DevOps, Cloud, Kubernetes, MLOps, Hyderabad'
+            'AI Engineer, Generative AI, AI Agents, MCP, RAG, LLMOps, MLOps, AI DevOps, Kubernetes, Hyderabad'
         }}
       />
       <body className="min-h-screen">

@@ -1,4 +1,4 @@
-# 🌐 Harshhaa Vardhan Reddy - DevOps Engineer Links Portfolio
+# 🌐 Harshhaa Vardhan Reddy - AI Engineer Links Portfolio
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)  ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white)  ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
@@ -43,7 +43,7 @@ A modern, beautifully designed web application to showcase social media profiles
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/NotHarsworked/links-portfolio.git
+   git clone https://github.com/NotHarshhaa/links-portfolio.git
    cd links-portfolio
    ```
 
