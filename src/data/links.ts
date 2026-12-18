@@ -18,13 +18,19 @@ import {
   IconFileSpreadsheet,
   IconFileText,
   IconFileTypeDoc,
+  IconHeartbeat,
   IconLayoutDashboard,
   IconMail,
   IconMap2,
+  IconNotebook,
+  IconPlugConnected,
   IconPresentationAnalytics,
   IconRobot,
+  IconSchool,
   IconSettingsCog,
   IconSparkles,
+  IconTools,
+  IconUsersGroup,
   IconWorld
 } from '@tabler/icons-react'
 import { DevtoIcon } from '@/components/icons/devto'
@@ -97,10 +103,33 @@ export const SOCIALS: LinkItem[] = [
   }
 ]
 
+/** My own apps, shown as large tiles above the directory */
+export const APPS: LinkItem[] = [
+  {
+    title: 'MCP Playground',
+    url: 'https://mcp.harshhaareddy.com',
+    icon: IconPlugConnected,
+    description: 'Run DevOps and AI tools on a live MCP server, right in the browser'
+  },
+  {
+    title: 'Quill',
+    url: 'https://quill.harshhaareddy.com',
+    icon: IconNotebook,
+    description: 'Markdown notes with a live preview, kept on your own device'
+  },
+  {
+    title: 'Site status',
+    url: 'https://status.harshhaareddy.com',
+    icon: IconHeartbeat,
+    description: 'Uptime, speed and deployments for all my sites'
+  }
+]
+
 export const SECTIONS: LinkSection[] = [
   {
     id: 'community',
     label: 'Community',
+    icon: IconUsersGroup,
     links: [
       {
         title: 'Free DevOps & Cloud Community Learning',
@@ -134,6 +163,7 @@ export const SECTIONS: LinkSection[] = [
   {
     id: 'tools',
     label: 'Tools & generators',
+    icon: IconTools,
     links: [
       {
         title: 'PromptDeck',
@@ -215,6 +245,7 @@ export const SECTIONS: LinkSection[] = [
   {
     id: 'learning',
     label: 'Learning',
+    icon: IconSchool,
     links: [
       {
         title: 'Real-Time DevOps/Cloud Projects Hub',
@@ -261,6 +292,7 @@ export const SECTIONS: LinkSection[] = [
   {
     id: 'guides',
     label: 'Docs & guides',
+    icon: IconBooks,
     links: [
       {
         title: 'Ultimate DevOps/Cloud Docs Resources Portal',

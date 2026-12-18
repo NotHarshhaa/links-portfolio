@@ -1,13 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Search, X } from 'lucide-react'
+import { ArrowUpRight, Check, LayoutGrid, Search, X } from 'lucide-react'
 import { TrackedLink } from '@/components/tracked-link'
-import { SECTIONS } from '@/data/links'
+import { APPS, SECTIONS } from '@/data/links'
 import { cn } from '@/lib/utils'
 import type { LinkItem } from '@/types'
 
-const FILTERS = [{ id: 'all', label: 'All' }, ...SECTIONS]
+const TOTAL = APPS.length + SECTIONS.reduce((sum, { links }) => sum + links.length, 0)
+
+const FILTERS = [
+  { id: 'all', label: 'All', icon: LayoutGrid, count: TOTAL },
+  ...SECTIONS.map(({ id, label, icon, links }) => ({ id, label, icon, count: links.length }))
+]
 
 /** Each section takes its icon colour from a different container role */
 const TONES: Record<string, string> = {
@@ -16,6 +21,9 @@ const TONES: Record<string, string> = {
   learning: 'bg-tonal text-tonal-foreground',
   guides: 'bg-primary text-primary-foreground'
 }
+
+const matches = ({ title, url, description = '' }: LinkItem, term: string) =>
+  `${title} ${url} ${description}`.toLowerCase().includes(term)
 
 const hostname = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
 
@@ -47,11 +55,11 @@ export function LinkDirectory() {
   const sections = SECTIONS.filter(({ id }) => filter === 'all' || filter === id)
     .map((section) => ({
       ...section,
-      links: section.links.filter(({ title, url, description = '' }) =>
-        `${title} ${url} ${description}`.toLowerCase().includes(term)
-      )
+      links: section.links.filter((link) => matches(link, term))
     }))
     .filter(({ links }) => links.length > 0)
+  const apps = filter === 'all' ? APPS.filter((app) => matches(app, term)) : []
+  const found = sections.reduce((sum, { links }) => sum + links.length, apps.length)
 
   const reset = () => {
     setQuery('')
@@ -98,7 +106,7 @@ export function LinkDirectory() {
           aria-label="Filter by category"
           className="no-scrollbar -mx-3 mt-3 flex gap-2 overflow-x-auto px-3 py-1 sm:mx-0 sm:px-0.5"
         >
-          {FILTERS.map(({ id, label }) => (
+          {FILTERS.map(({ id, label, icon: Icon, count }) => (
             <button
               key={id}
               type="button"
@@ -109,19 +117,42 @@ export function LinkDirectory() {
                 event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' })
               }}
               className={cn(
-                'h-10 shrink-0 border px-4 text-sm font-medium transition-[background-color,border-radius] duration-200',
+                'inline-flex h-10 shrink-0 items-center gap-2 border px-4 text-sm font-medium transition-[background-color,border-radius] duration-200',
                 filter === id
                   ? 'rounded-[1.25rem] border-transparent bg-primary text-primary-foreground'
                   : 'rounded-xl border-transparent bg-tonal text-tonal-foreground hover:bg-tonal/70'
               )}
             >
+              {filter === id ? (
+                <Check aria-hidden className="size-4" />
+              ) : (
+                <Icon aria-hidden className="size-4" />
+              )}
               {label}
+              <span className="tabular-nums opacity-70">{count}</span>
             </button>
           ))}
         </div>
       </div>
 
+      <p role="status" className="sr-only">
+        {term || filter !== 'all' ? `${found} ${found === 1 ? 'link' : 'links'} found` : ''}
+      </p>
+
       <div className="space-y-10 pt-6 pb-16">
+        {apps.length > 0 && (
+          <section aria-labelledby="apps">
+            <h2 id="apps" className="mb-3 px-2 text-2xl font-semibold sm:text-3xl">
+              Built by me
+            </h2>
+            <ul className="tone-cycle grid gap-2 sm:grid-cols-3">
+              {apps.map((app) => (
+                <AppTile key={app.url} {...app} />
+              ))}
+            </ul>
+          </section>
+        )}
+
         {sections.map(({ id, label, links }) => (
           <section key={id} aria-labelledby={id}>
             <h2 id={id} className="mb-3 px-2 text-2xl font-semibold sm:text-3xl">
@@ -135,7 +166,7 @@ export function LinkDirectory() {
           </section>
         ))}
 
-        {sections.length === 0 && (
+        {found === 0 && (
           <div className="rounded-2xl bg-card px-6 py-14 text-center">
             <p className="font-medium">No links match “{query.trim()}”</p>
             <button
@@ -149,6 +180,35 @@ export function LinkDirectory() {
         )}
       </div>
     </div>
+  )
+}
+
+/** Large tonal tile with the icon on Material's cookie shape */
+function AppTile({ title, url, icon: Icon, description }: LinkItem) {
+  return (
+    <li className="group overflow-hidden">
+      <TrackedLink
+        href={url}
+        linkTitle={title}
+        className="state-layer flex h-full items-center gap-4 p-5 sm:flex-col sm:items-stretch sm:gap-5"
+      >
+        <span className="flex shrink-0 items-start justify-between">
+          <span
+            aria-hidden
+            className="shape-cookie flex size-14 items-center justify-center bg-primary text-primary-foreground transition-transform duration-500 group-hover:rotate-30 sm:size-16"
+          >
+            <Icon className="size-6 transition-transform duration-500 group-hover:-rotate-30 sm:size-7" />
+          </span>
+          <ArrowUpRight aria-hidden className="hidden size-5 sm:block" />
+        </span>
+        <span className="min-w-0">
+          <span className="block font-heading text-xl leading-tight font-semibold">{title}</span>
+          <span className="mt-1 block leading-snug text-pretty text-muted-foreground">
+            {description}
+          </span>
+        </span>
+      </TrackedLink>
+    </li>
   )
 }
 

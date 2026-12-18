@@ -10,5 +10,6 @@ export interface LinkItem {
 export interface LinkSection {
   id: string
   label: string
+  icon: ComponentType<{ className?: string }>
   links: LinkItem[]
 }
